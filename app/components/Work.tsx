@@ -29,43 +29,58 @@ export function Work() {
     {
       title: 'MIDNIGHT NOIR',
       category: 'Feature Film',
-      description: 'A dark psychological thriller exploring the depths of human consciousness',
-      image: 'https://images.unsplash.com/photo-1742045016113-6fc7b65f26fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaWxtJTIwbm9pciUyMHNoYWRvd3MlMjBjb250cmFzdHxlbnwxfHx8fDE3NzE1Mjc3NDV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      description:
+        'A dark psychological thriller exploring the depths of human consciousness',
+      image:
+        'https://images.unsplash.com/photo-1742045016113-6fc7b65f26fe?auto=format&fit=crop&w=1080&q=80',
     },
     {
       title: 'URBAN PULSE',
       category: 'Commercial',
-      description: 'High-energy brand film capturing the rhythm of modern city life',
-      image: 'https://images.unsplash.com/photo-1768884919641-faaea1b3595c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxibGFjayUyMHdoaXRlJTIwY2luZW1hdG9ncmFwaHklMjB1cmJhbnxlbnwxfHx8fDE3NzE1Mjc3NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      description:
+        'High-energy brand film capturing the rhythm of modern city life',
+      image:
+        'https://images.unsplash.com/photo-1768884919641-faaea1b3595c?auto=format&fit=crop&w=1080&q=80',
     },
     {
       title: 'PORTRAIT IN SHADOWS',
       category: 'Documentary',
-      description: 'Intimate exploration of visionary artists and their creative process',
-      image: 'https://images.unsplash.com/photo-1758216959230-f447e3ba0abf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxibGFjayUyMHdoaXRlJTIwcG9ydHJhaXQlMjBkcmFtYXRpYyUyMGxpZ2h0aW5nfGVufDF8fHx8MTc3MTUyNzc0NXww&ixlib=rb-4.1.0&q=80&w=1080',
+      description:
+        'Intimate exploration of visionary artists and their creative process',
+      image:
+        'https://images.unsplash.com/photo-1758216959230-f447e3ba0abf?auto=format&fit=crop&w=1080&q=80',
     },
     {
       title: 'MONOCHROME DREAMS',
       category: 'Music Video',
-      description: 'Experimental visual narrative pushing the boundaries of cinematography',
-      image: 'https://images.unsplash.com/photo-1628882185379-0dd168dfd07a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1vbm9jaHJvbWUlMjB0ZXh0dXJlfGVufDF8fHx8MTc3MTUyNzc0Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+      description:
+        'Experimental visual narrative pushing the boundaries of cinematography',
+      image:
+        'https://images.unsplash.com/photo-1628882185379-0dd168dfd07a?auto=format&fit=crop&w=1080&q=80',
     },
     {
       title: 'THE ARCHITECTS',
       category: 'Short Film',
-      description: 'Award-winning narrative about ambition, legacy, and artistic vision',
-      image: 'https://images.unsplash.com/photo-1578070357179-e51bb0dcf9e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb25vY2hyb21lJTIwYXJjaGl0ZWN0dXJlJTIwZHJhbWF0aWN8ZW58MXx8fHwxNzcxNTI3NzQ2fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      description:
+        'Award-winning narrative about ambition, legacy, and artistic vision',
+      image:
+        'https://images.unsplash.com/photo-1578070357179-e51bb0dcf9e4?auto=format&fit=crop&w=1080&q=80',
     },
     {
       title: 'BEHIND THE LENS',
       category: 'Brand Film',
-      description: 'Cinematic showcase of craftsmanship and creative excellence',
-      image: 'https://images.unsplash.com/photo-1556912300-3017f3de2aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxibGFjayUyMHdoaXRlJTIwbW92aWUlMjBwcm9kdWN0aW9ufGVufDF8fHx8MTc3MTUyNzc0N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      description:
+        'Cinematic showcase of craftsmanship and creative excellence',
+      image:
+        'https://images.unsplash.com/photo-1556912300-3017f3de2aa6?auto=format&fit=crop&w=1080&q=80',
     },
   ];
 
   return (
-    <section ref={sectionRef} className="relative bg-black py-32 px-6 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative bg-black py-32 px-6 overflow-hidden"
+    >
       {/* Film Strip Effect */}
       <div className="absolute top-0 left-0 w-full h-8 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
@@ -92,35 +107,46 @@ export function Work() {
           </p>
         </motion.div>
 
-        {/* Dynamic Gallery Grid */}
+        {/* Gallery Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={isVisible ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className="group relative aspect-[3/4] overflow-hidden cursor-pointer"
+              className="group relative aspect-[3/4] overflow-hidden cursor-pointer transition-shadow duration-500 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
             >
-              {/* Image */}
+              {/* Image Layer (NO TRANSFORM AT ALL) */}
               <div className="absolute inset-0">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover 
+                             grayscale brightness-75 
+                             transition-all duration-700 ease-out 
+                             group-hover:grayscale-0 
+                             group-hover:brightness-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 
+                                bg-gradient-to-t 
+                                from-black via-black/60 to-transparent 
+                                opacity-80 
+                                group-hover:opacity-60 
+                                transition-opacity duration-500" />
               </div>
 
-              {/* Film Grain on Hover */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-500">
+              {/* OPTIONAL: Remove this completely if grain causes movement */}
+              {/* <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none">
                 <div className="grain-animation w-full h-full" />
-              </div>
+              </div> */}
 
               {/* Content Overlay */}
-              <div className="absolute inset-0 p-6 flex flex-col justify-end">
+              <div className="absolute inset-0 p-6 flex flex-col justify-end pointer-events-none">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
                   animate={
@@ -142,19 +168,7 @@ export function Work() {
                 <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
                   {project.title}
                 </h3>
-
-                {/* View Indicator */}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={hoveredIndex === index ? { scaleX: 1 } : { scaleX: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="h-[2px] bg-white mt-4 origin-left"
-                />
               </div>
-
-              {/* Corner Frame */}
-              <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-white/20 group-hover:border-white/80 transition-colors duration-300" />
-              <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-white/20 group-hover:border-white/80 transition-colors duration-300" />
             </motion.div>
           ))}
         </div>
