@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { Instagram, Linkedin } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -23,13 +23,19 @@ export function Footer() {
               Navigation
             </h4>
             <ul className="space-y-3">
-              {['Home', 'About', 'Work', 'Trusted', 'Team', 'Contact'].map((link) => (
-                <li key={link}>
+              {[
+                { label: 'Home', href: '#home' },
+                { label: 'About', href: '#about' },
+                { label: 'Work', href: '#work' },
+                { label: 'Founder', href: '#founder' },
+                { label: 'Contact', href: '#contact' },
+              ].map((link) => (
+                <li key={link.href}>
                   <a
-                    href={`#${link.toLowerCase()}`}
+                    href={link.href}
                     className="text-white hover:text-white/60 transition-colors duration-300 text-lg"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -43,16 +49,24 @@ export function Footer() {
             </h4>
             <div className="flex flex-wrap gap-3">
               {[
-                { Icon: Instagram, label: 'Instagram' },
-                { Icon: Linkedin, label: 'LinkedIn' },
-                { Icon: Twitter, label: 'Twitter' },
-                { Icon: Youtube, label: 'YouTube' },
-              ].map(({ Icon, label }) => (
+                {
+                  Icon: Instagram,
+                  label: 'Instagram',
+                  href: 'https://www.instagram.com/shadowcraftfilms/',
+                },
+                {
+                  Icon: Linkedin,
+                  label: 'LinkedIn',
+                  href: 'https://www.linkedin.com/in/nitingoyalcam/',
+                },
+              ].map(({ Icon, label, href }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={href}
                   aria-label={label}
                   className="group p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   <Icon className="w-5 h-5 text-white group-hover:text-black transition-colors duration-300" />
                 </a>

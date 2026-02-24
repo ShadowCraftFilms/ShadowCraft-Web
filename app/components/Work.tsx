@@ -13,7 +13,7 @@ export function Work() {
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     if (sectionRef.current) {
@@ -226,7 +226,9 @@ export function Work() {
                       }}
                       onMouseEnter={() => setHoveredIndex(uniqueIndex)}
                       onMouseLeave={() => setHoveredIndex(null)}
-                      className="group relative aspect-[3/4] overflow-hidden cursor-pointer transition-shadow duration-500 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
+                      onFocus={() => setHoveredIndex(uniqueIndex)}
+                      onBlur={() => setHoveredIndex(null)}
+                      className="group relative aspect-[3/4] min-h-[360px] sm:min-h-0 overflow-hidden cursor-pointer transition-shadow duration-500 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
                     >
                       {/* Image Layer (NO TRANSFORM AT ALL) */}
                       <div className="absolute inset-0">
