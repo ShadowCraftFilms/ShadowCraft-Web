@@ -9,7 +9,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tighter">
-              FILMHOUSE
+              SHADOWCRAFT FILMS
             </h3>
             <p className="text-white/60 leading-relaxed max-w-md">
               Crafting cinematic excellence since 2010. Every frame tells a story,
@@ -23,7 +23,7 @@ export function Footer() {
               Navigation
             </h4>
             <ul className="space-y-3">
-              {['Work', 'About', 'Team', 'Contact', 'Showreel'].map((link) => (
+              {['Home', 'About', 'Work', 'Trusted', 'Team', 'Contact'].map((link) => (
                 <li key={link}>
                   <a
                     href={`#${link.toLowerCase()}`}
@@ -67,7 +67,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-white/40 text-sm">
-            © {new Date().getFullYear()} FilmHouse Productions. All rights reserved.
+            © {new Date().getFullYear()} Shadowcraft Films. All rights reserved.
           </p>
 
           <div className="flex gap-8">

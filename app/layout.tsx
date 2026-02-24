@@ -3,19 +3,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cinematic Black and White Website | Award Winning Film Studio",
-  description: "We don't shoot videos, we create cinema. Award-winning film production studio specializing in cinematic black and white cinematography. Explore our portfolio of Film, Art, and Legacy.",
+  title: "Shadowcraft Films | Award Winning Film Studio",
+  description: "We don't shoot videos, we create cinema. Shadowcraft Films is an award-winning film production studio specializing in cinematic black and white cinematography.",
   keywords: ["cinematic", "film production", "black and white", "cinematography", "video production", "award winning studio", "film studio"],
-  authors: [{ name: "Cinematic Studio" }],
+  authors: [{ name: "Shadowcraft Films" }],
   openGraph: {
-    title: "Cinematic Black and White Website | Award Winning Film Studio",
-    description: "We don't shoot videos, we create cinema. Award-winning film production studio.",
+    title: "Shadowcraft Films | Award Winning Film Studio",
+    description: "We don't shoot videos, we create cinema. Shadowcraft Films is an award-winning film production studio.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cinematic Black and White Website",
+    title: "Shadowcraft Films",
     description: "We don't shoot videos, we create cinema.",
   },
   robots: {

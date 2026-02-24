@@ -13,7 +13,10 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-black">
+    <section
+      id="home"
+      className="relative h-screen w-full overflow-hidden bg-black scroll-mt-24"
+    >
       {/* Film Grain Overlay */}
       <div className="absolute inset-0 z-10 opacity-40 mix-blend-overlay pointer-events-none">
         <div className="grain-animation w-full h-full" />
@@ -73,7 +76,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             <button className="group relative px-12 py-4 border border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black">
-              <span className="relative z-10">Explore Our Work</span>
+              <a href="#work"><span className="relative z-10">Explore Our Work</span></a>
               <div className="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </button>
           </motion.div>
@@ -86,7 +89,7 @@ export function Hero() {
             className="absolute left-8 top-1/2 -translate-y-1/2 hidden lg:block"
           >
             <p className="text-white/40 text-xs tracking-[0.5em] uppercase [writing-mode:vertical-lr] rotate-180">
-              Award Winning Studio
+              Shadowcraft Films
             </p>
           </motion.div>
 

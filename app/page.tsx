@@ -5,10 +5,12 @@ import { Brands } from './components/Brands';
 import { Team } from './components/Team';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
 
 export default function Home() {
   return (
-    <main className="bg-black">
+    <main className="bg-black pt-20">
+      <Navbar />
       <Hero />
       <About />
       <Work />

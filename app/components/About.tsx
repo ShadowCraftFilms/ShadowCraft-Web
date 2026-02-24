@@ -25,7 +25,11 @@ export function About() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative bg-white py-32 px-6 overflow-hidden">
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative bg-white py-32 px-6 overflow-hidden scroll-mt-24"
+    >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -91,22 +95,32 @@ export function About() {
         </motion.div>
 
         {/* Values Grid */}
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
           {[
             {
               number: '01',
-              title: 'Uncompromising Vision',
-              description: 'We don\'t follow trends. We set them. Every project is a unique cinematic experience.',
+              title: 'Quality',
+              description: 'We deliver work that exceeds expectations. Every frame reflects precision and purpose.',
             },
             {
               number: '02',
-              title: 'Artistic Excellence',
-              description: 'From concept to final cut, we obsess over every detail. Perfection is our baseline.',
+              title: 'Expert Team',
+              description: 'Driven by passion and experience. A team committed to excellence in every project.',
             },
             {
               number: '03',
-              title: 'Bold Storytelling',
-              description: 'We create narratives that challenge, inspire, and resonate long after the credits roll.',
+              title: 'Innovation',
+              description: 'We push creative boundaries. Fresh ideas that turn vision into impact.',
+            },
+            {
+              number: '04',
+              title: 'Versatility',
+              description: 'From films to commercials, we adapt. Every story told with clarity and style.',
+            },
+            {
+              number: '05',
+              title: 'Affordability',
+              description: 'Premium production without the premium price. Quality made accessible.',
             },
           ].map((value, index) => (
             <motion.div
@@ -114,15 +128,15 @@ export function About() {
               initial={{ opacity: 0, y: 50 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.6 + index * 0.2 }}
-              className="group relative border border-black/10 p-8 hover:bg-black hover:border-black transition-all duration-500"
+              className="group relative border border-black/10 p-6 hover:bg-black hover:border-black transition-all duration-500"
             >
-              <div className="text-8xl font-bold text-black/5 group-hover:text-white/5 mb-4 transition-colors duration-500">
+              <div className="text-6xl font-bold text-black/5 group-hover:text-white/5 mb-3 transition-colors duration-500">
                 {value.number}
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-black group-hover:text-white transition-colors duration-500">
+              <h3 className="text-lg font-bold mb-3 text-black group-hover:text-white transition-colors duration-500">
                 {value.title}
               </h3>
-              <p className="text-black/60 group-hover:text-white/70 leading-relaxed transition-colors duration-500">
+              <p className="text-sm text-black/60 group-hover:text-white/70 leading-relaxed transition-colors duration-500">
                 {value.description}
               </p>
             </motion.div>

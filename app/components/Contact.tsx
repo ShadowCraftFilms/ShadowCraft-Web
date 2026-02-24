@@ -2,10 +2,9 @@
 
 import { motion } from 'motion/react';
 import { useState, useEffect, useRef } from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
 
 export function Contact() {
-  const [focusedField, setFocusedField] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -27,7 +26,11 @@ export function Contact() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative bg-black py-32 px-6 overflow-hidden">
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="relative bg-black py-32 px-6 overflow-hidden scroll-mt-24"
+    >
       {/* Dramatic Light Leak */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2 bg-gradient-radial from-white/5 to-transparent blur-3xl" />
 
@@ -56,155 +59,13 @@ export function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-16 md:gap-20">
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            <form className="space-y-8">
-              {/* Name Field */}
-              <div className="relative">
-                <label
-                  htmlFor="name"
-                  className={`
-                    absolute left-0 transition-all duration-300 pointer-events-none
-                    ${
-                      focusedField === 'name'
-                        ? '-top-6 text-xs text-white'
-                        : 'top-4 text-base text-white/40'
-                    }
-                  `}
-                >
-                  YOUR NAME
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  onFocus={() => setFocusedField('name')}
-                  onBlur={(e) => !e.target.value && setFocusedField(null)}
-                  className={`
-                    w-full bg-transparent border-b-2 py-4 text-white outline-none transition-all duration-300
-                    ${
-                      focusedField === 'name'
-                        ? 'border-white shadow-[0_4px_20px_rgba(255,255,255,0.1)]'
-                        : 'border-white/20'
-                    }
-                  `}
-                />
-              </div>
-
-              {/* Email Field */}
-              <div className="relative">
-                <label
-                  htmlFor="email"
-                  className={`
-                    absolute left-0 transition-all duration-300 pointer-events-none
-                    ${
-                      focusedField === 'email'
-                        ? '-top-6 text-xs text-white'
-                        : 'top-4 text-base text-white/40'
-                    }
-                  `}
-                >
-                  YOUR EMAIL
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  onFocus={() => setFocusedField('email')}
-                  onBlur={(e) => !e.target.value && setFocusedField(null)}
-                  className={`
-                    w-full bg-transparent border-b-2 py-4 text-white outline-none transition-all duration-300
-                    ${
-                      focusedField === 'email'
-                        ? 'border-white shadow-[0_4px_20px_rgba(255,255,255,0.1)]'
-                        : 'border-white/20'
-                    }
-                  `}
-                />
-              </div>
-
-              {/* Project Field */}
-              <div className="relative">
-                <label
-                  htmlFor="project"
-                  className={`
-                    absolute left-0 transition-all duration-300 pointer-events-none
-                    ${
-                      focusedField === 'project'
-                        ? '-top-6 text-xs text-white'
-                        : 'top-4 text-base text-white/40'
-                    }
-                  `}
-                >
-                  PROJECT TYPE
-                </label>
-                <input
-                  type="text"
-                  id="project"
-                  onFocus={() => setFocusedField('project')}
-                  onBlur={(e) => !e.target.value && setFocusedField(null)}
-                  className={`
-                    w-full bg-transparent border-b-2 py-4 text-white outline-none transition-all duration-300
-                    ${
-                      focusedField === 'project'
-                        ? 'border-white shadow-[0_4px_20px_rgba(255,255,255,0.1)]'
-                        : 'border-white/20'
-                    }
-                  `}
-                />
-              </div>
-
-              {/* Message Field */}
-              <div className="relative">
-                <label
-                  htmlFor="message"
-                  className={`
-                    absolute left-0 transition-all duration-300 pointer-events-none
-                    ${
-                      focusedField === 'message'
-                        ? '-top-6 text-xs text-white'
-                        : 'top-4 text-base text-white/40'
-                    }
-                  `}
-                >
-                  YOUR VISION
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  onFocus={() => setFocusedField('message')}
-                  onBlur={(e) => !e.target.value && setFocusedField(null)}
-                  className={`
-                    w-full bg-transparent border-b-2 py-4 text-white outline-none resize-none transition-all duration-300
-                    ${
-                      focusedField === 'message'
-                        ? 'border-white shadow-[0_4px_20px_rgba(255,255,255,0.1)]'
-                        : 'border-white/20'
-                    }
-                  `}
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="group relative w-full md:w-auto px-12 py-4 border-2 border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black"
-              >
-                <span className="relative z-10">Send Message</span>
-                <div className="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-              </button>
-            </form>
-          </motion.div>
-
+        <div className="flex justify-center">
           {/* Contact Information */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="flex flex-col justify-center"
+            initial={{ opacity: 0, y: 40 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="flex w-full max-w-2xl flex-col justify-center"
           >
             <div className="space-y-12">
               {/* Email */}
@@ -258,6 +119,50 @@ export function Contact() {
                       <br />
                       <span className="text-lg text-white/60">90028</span>
                     </p>
+                  </div>
+                </div>
+                <div className="h-[1px] bg-white/10 group-hover:bg-white/30 transition-colors duration-300" />
+              </div>
+
+              {/* Social */}
+              <div className="group">
+                <div className="flex items-start gap-4 mb-3">
+                  <Instagram className="w-6 h-6 text-white/40 group-hover:text-white transition-colors duration-300" />
+                  <div>
+                    <p className="text-white/40 text-xs tracking-[0.2em] uppercase mb-2">
+                      Social
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="https://www.instagram.com/nitingoyalcam"
+                        aria-label="Instagram"
+                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <Instagram className="w-5 h-5 text-white group-hover/social:text-black transition-colors duration-300" />
+                      </a>
+                      <a
+                        href="https://m.imdb.com/name/nm12678088/"
+                        aria-label="IMDb"
+                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <span className="text-sm font-semibold tracking-wide text-white group-hover/social:text-black transition-colors duration-300">
+                          IMDb
+                        </span>
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/nitingoyalcam/"
+                        aria-label="LinkedIn"
+                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <Linkedin className="w-5 h-5 text-white group-hover/social:text-black transition-colors duration-300" />
+                      </a>
+                    </div>
                   </div>
                 </div>
                 <div className="h-[1px] bg-white/10 group-hover:bg-white/30 transition-colors duration-300" />

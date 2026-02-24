@@ -26,22 +26,30 @@ export function Brands() {
   }, []);
 
   const brands = [
-    'NIKE',
-    'APPLE',
-    'MERCEDES',
-    'GUCCI',
-    'ROLEX',
     'NETFLIX',
-    'PORSCHE',
-    'DIOR',
-    'TESLA',
-    'CHANEL',
-    'LOUIS VUITTON',
-    'BMW',
+    'DISNEY+',
+    'ZEE5',
+    'MINI TV',
+    'T-SERIES',
+    'ZEE MUSIC CO.',
+    'SONY MUSIC',
+    'TWIN STRINGS',
+    'KUKU FM',
+    'AQUALENS',
+    'QAADU',
+    'SPRINGTEK',
+    'SAMSUNG',
+    'FNP',
+    'NISSAN',
+    'CEAT',
   ];
 
   return (
-    <section ref={sectionRef} className="relative bg-white py-32 px-6 overflow-hidden">
+    <section
+      id="trusted"
+      ref={sectionRef}
+      className="relative bg-white py-32 px-6 overflow-hidden scroll-mt-24"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
