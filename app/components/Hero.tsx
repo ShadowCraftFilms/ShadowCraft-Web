@@ -68,7 +68,7 @@ export function Hero() {
             transition={{ duration: 1.2, ease: [0.6, 0.05, 0.01, 0.9] }}
             className="relative"
           >
-            <h1 className="text-[12vw] md:text-[10vw] lg:text-[8.5vw] font-bold leading-[0.9] tracking-tighter text-white mb-8 glitch-text">
+            <h1 className="text-[clamp(2.6rem,11vw,8.5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tighter text-white mb-8 glitch-text">
               WE DON'T
               <br />
               SHOOT VIDEOS.
