@@ -6,9 +6,9 @@ import { Team } from './components/Team';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
-export default function App() {
+export default function Home() {
   return (
-    <div className="bg-black">
+    <main className="bg-black">
       <Hero />
       <About />
       <Work />
@@ -16,6 +16,6 @@ export default function App() {
       <Team />
       <Contact />
       <Footer />
-    </div>
+    </main>
   );
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'motion/react';
 import { useState, useEffect, useRef } from 'react';
 import { Instagram, Linkedin, Twitter } from 'lucide-react';
