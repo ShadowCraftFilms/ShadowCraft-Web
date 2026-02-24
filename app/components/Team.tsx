@@ -50,7 +50,7 @@ export function Team() {
           transition={{ duration: 1 }}
           className="mb-16"
         >
-          <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white mb-6">
+          <h2 className="text-[clamp(2.4rem,12vw,8rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-white mb-6">
             OUR FOUNDER
           </h2>
           <p className="text-xl md:text-2xl text-white/60 font-light max-w-2xl">

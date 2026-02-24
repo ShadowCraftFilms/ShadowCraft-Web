@@ -56,7 +56,7 @@ export function Brands() {
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
-          <h2 className="text-[10vw] md:text-[6vw] font-bold leading-none tracking-tighter text-black mb-6">
+          <h2 className="text-[clamp(2.2rem,10vw,6rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-black mb-6">
             TRUSTED BY
             <br />
             THE BEST

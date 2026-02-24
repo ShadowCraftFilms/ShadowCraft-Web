@@ -177,7 +177,7 @@ export function Work() {
           className="mb-20"
         >
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white">
+            <h2 className="text-[clamp(2.4rem,12vw,8rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-white">
               OUR WORK
             </h2>
             <div className="hidden md:block text-white/20 text-6xl font-bold">

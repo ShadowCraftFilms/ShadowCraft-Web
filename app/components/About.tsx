@@ -43,7 +43,7 @@ export function About() {
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
             transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
           >
-            <h2 className="text-[15vw] md:text-[8vw] font-bold leading-[0.85] tracking-tighter text-black mb-8">
+            <h2 className="text-[clamp(2.4rem,15vw,8rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.85] tracking-tighter text-black mb-8">
               OUR
               <br />
               MANI
@@ -81,7 +81,7 @@ export function About() {
           <div className="absolute top-0 left-0 text-[20vw] md:text-[15vw] font-bold text-white/5 leading-none">
             "
           </div>
-          <blockquote className="relative z-10 text-3xl md:text-5xl lg:text-6xl font-light text-white leading-tight max-w-4xl">
+          <blockquote className="relative z-10 text-[clamp(1.5rem,6vw,4rem)] font-light text-white leading-tight max-w-4xl">
             Film is not about what you see.
             <br />
             It's about what you
