@@ -11,9 +11,7 @@ export function Brands() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.2 }
     );
@@ -54,7 +52,7 @@ export function Brands() {
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
@@ -72,7 +70,7 @@ export function Brands() {
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.8 }}
-              animate={isVisible ? { opacity: 1, scale: 1 } : {}}
+              animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -124,7 +122,7 @@ export function Brands() {
         {/* Bottom Statement */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={isVisible ? { opacity: 1 } : {}}
+          animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 1, delay: 0.8 }}
           className="mt-20 text-center"
         >

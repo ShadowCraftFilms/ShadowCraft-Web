@@ -12,9 +12,7 @@ export function Team() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.1 }
     );
@@ -48,7 +46,7 @@ export function Team() {
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="mb-16"
         >
@@ -63,7 +61,7 @@ export function Team() {
 
         <motion.div
           initial={{ opacity: 0, y: 80 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
           transition={{ duration: 0.9, delay: 0.2 }}
           className="relative overflow-hidden border border-white/10 bg-white/5"
         >

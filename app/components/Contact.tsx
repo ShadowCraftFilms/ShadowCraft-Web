@@ -11,9 +11,7 @@ export function Contact() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.2 }
     );
@@ -38,7 +36,7 @@ export function Contact() {
         {/* Final Frame Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
@@ -63,7 +61,7 @@ export function Contact() {
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
             transition={{ duration: 1, delay: 0.2 }}
             className="flex w-full max-w-2xl flex-col justify-center"
           >

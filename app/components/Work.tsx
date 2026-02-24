@@ -11,9 +11,7 @@ export function Work() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.1 }
     );
@@ -174,7 +172,7 @@ export function Work() {
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="mb-20"
         >
@@ -217,7 +215,11 @@ export function Work() {
                       rel="noopener noreferrer"
                       aria-label={`Open ${project.title}`}
                       initial={{ opacity: 0, scale: 0.95 }}
-                      animate={isVisible ? { opacity: 1, scale: 1 } : {}}
+                      animate={
+                        isVisible
+                          ? { opacity: 1, scale: 1 }
+                          : { opacity: 0, scale: 0.95 }
+                      }
                       transition={{
                         duration: 0.6,
                         delay: (sectionIndex * 3 + projectIndex) * 0.08,

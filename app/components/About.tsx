@@ -10,9 +10,7 @@ export function About() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.2 }
     );
@@ -42,7 +40,7 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-16 mb-32">
           <motion.div
             initial={{ opacity: 0, x: -100 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
+            animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
             transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
           >
             <h2 className="text-[15vw] md:text-[8vw] font-bold leading-[0.85] tracking-tighter text-black mb-8">
@@ -56,7 +54,7 @@ export function About() {
 
           <motion.div
             initial={{ opacity: 0, x: 100 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
+            animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.6, 0.05, 0.01, 0.9] }}
             className="flex flex-col justify-end"
           >
@@ -76,7 +74,7 @@ export function About() {
         {/* Asymmetrical Quote Block */}
         <motion.div
           initial={{ opacity: 0, y: 100 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
           transition={{ duration: 1.2, delay: 0.4 }}
           className="relative mb-32 bg-black p-12 md:p-20 -mx-6 md:mx-0 md:-mr-20"
         >
@@ -126,7 +124,7 @@ export function About() {
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 50 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
               transition={{ duration: 0.8, delay: 0.6 + index * 0.2 }}
               className="group relative border border-black/10 p-6 hover:bg-black hover:border-black transition-all duration-500"
             >

@@ -1,10 +1,12 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function Hero() {
   const [scrollY, setScrollY] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -12,9 +14,25 @@ export function Hero() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="home"
+      ref={sectionRef}
       className="relative h-screen w-full overflow-hidden bg-black scroll-mt-24"
     >
       {/* Film Grain Overlay */}
@@ -46,7 +64,7 @@ export function Hero() {
           {/* Glitch Text Effect */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
             transition={{ duration: 1.2, ease: [0.6, 0.05, 0.01, 0.9] }}
             className="relative"
           >
@@ -63,7 +81,7 @@ export function Hero() {
 
           <motion.p
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
             className="text-lg md:text-xl lg:text-2xl text-gray-300 font-light tracking-[0.3em] uppercase mb-12"
           >
@@ -72,7 +90,11 @@ export function Hero() {
 
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={
+              isVisible
+                ? { opacity: 1, scale: 1 }
+                : { opacity: 0, scale: 0.8 }
+            }
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             <button className="group relative px-12 py-4 border border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black">
@@ -84,7 +106,7 @@ export function Hero() {
           {/* Vertical Text */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 1, delay: 1 }}
             className="absolute left-8 top-1/2 -translate-y-1/2 hidden lg:block"
           >
@@ -96,7 +118,7 @@ export function Hero() {
           {/* Scroll Indicator */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 1, delay: 1.2 }}
             className="absolute bottom-12 left-1/2 -translate-x-1/2"
           >

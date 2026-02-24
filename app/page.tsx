@@ -6,10 +6,12 @@ import { Team } from './components/Team';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ScrollToTopOnLoad } from './components/ScrollToTopOnLoad';
 
 export default function Home() {
   return (
     <main className="bg-black pt-20">
+      <ScrollToTopOnLoad />
       <Navbar />
       <Hero />
       <About />
