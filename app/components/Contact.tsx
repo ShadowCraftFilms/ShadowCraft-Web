@@ -45,7 +45,7 @@ export function Contact() {
               The Final Frame
             </p>
           </div>
-          <h2 className="text-[clamp(2.4rem,10vw,7rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tighter text-white mb-8">
+          <h2 className="text-[clamp(2rem,10vw,7rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tight md:tracking-tighter text-white mb-8">
             LET'S CREATE
             <br />
             SOMETHING
