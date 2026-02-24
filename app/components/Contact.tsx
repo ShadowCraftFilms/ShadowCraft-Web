@@ -27,10 +27,12 @@ export function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative bg-black py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-gradient-to-b from-black via-black/95 to-black py-32 px-6 overflow-hidden scroll-mt-24"
     >
-      {/* Dramatic Light Leak */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2 bg-gradient-radial from-white/5 to-transparent blur-3xl" />
+      {/* Dramatic Light Leaks */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-2/3 bg-gradient-radial from-white/10 to-transparent blur-3xl opacity-40" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Final Frame Header */}
@@ -40,8 +42,8 @@ export function Contact() {
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
-          <div className="inline-block mb-8 px-6 py-2 border border-white/20">
-            <p className="text-white/40 text-xs tracking-[0.4em] uppercase">
+          <div className="inline-block mb-8 px-6 py-2 bg-amber-400/10 border border-amber-400/30 rounded-lg">
+            <p className="text-amber-400 text-xs tracking-[0.4em] uppercase font-semibold">
               The Final Frame
             </p>
           </div>
@@ -63,7 +65,7 @@ export function Contact() {
             initial={{ opacity: 0, y: 40 }}
             animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="flex w-full max-w-2xl flex-col justify-center"
+            className="flex w-full max-w-2xl flex-col justify-center bg-gradient-to-br from-white/5 to-white/0 p-8 md:p-12 rounded-xl border border-white/10 backdrop-blur-sm"
           >
             <div className="space-y-12">
               {/* Email */}
@@ -134,7 +136,7 @@ export function Contact() {
                       <a
                         href="https://www.instagram.com/nitingoyalcam"
                         aria-label="Instagram"
-                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                        className="group/social p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300"
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -143,7 +145,7 @@ export function Contact() {
                       <a
                         href="https://m.imdb.com/name/nm12678088/"
                         aria-label="IMDb"
-                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                        className="group/social p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300"
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -154,7 +156,7 @@ export function Contact() {
                       <a
                         href="https://www.linkedin.com/in/nitingoyalcam/"
                         aria-label="LinkedIn"
-                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                        className="group/social p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300"
                         rel="noreferrer"
                         target="_blank"
                       >

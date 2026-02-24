@@ -162,8 +162,11 @@ export function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-black py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-gradient-to-b from-black via-black to-black/95 py-32 px-6 overflow-hidden scroll-mt-24"
     >
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
       {/* Film Strip Effect */}
       <div className="absolute top-0 left-0 w-full h-8 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
@@ -176,8 +179,12 @@ export function Work() {
           transition={{ duration: 1 }}
           className="mb-20"
         >
+          <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 bg-amber-400/10 rounded-lg border border-amber-400/30">
+            <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse shadow-lg shadow-amber-500/50"></span>
+            <p className="text-amber-400 text-xs tracking-[0.3em] uppercase font-semibold">Portfolio</p>
+          </div>
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white">
+            <h2 className="text-[clamp(2.4rem,12vw,8rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-white">
               OUR WORK
             </h2>
             <div className="hidden md:block text-white/20 text-6xl font-bold">
@@ -234,10 +241,10 @@ export function Work() {
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover 
-                             grayscale brightness-75 
+                             grayscale-0 brightness-100 saturate-125
                              transition-all duration-700 ease-out 
-                             group-hover:grayscale-0 
-                             group-hover:brightness-100"
+                             group-hover:brightness-110 
+                             group-hover:saturate-150"
                         />
 
                         {/* Gradient Overlay */}
@@ -266,9 +273,11 @@ export function Work() {
                           transition={{ duration: 0.3 }}
                           className="mb-4"
                         >
-                          <p className="text-white/60 text-sm tracking-[0.3em] uppercase mb-2">
-                            {project.category}
-                          </p>
+                          <div className="inline-block bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 px-3 py-1.5 rounded-full mb-3 shadow-lg shadow-amber-500/30">
+                            <p className="text-black font-bold text-xs tracking-[0.3em] uppercase">
+                              {project.category}
+                            </p>
+                          </div>
                           {project.description ? (
                             <p className="text-white/80 text-sm leading-relaxed">
                               {project.description}

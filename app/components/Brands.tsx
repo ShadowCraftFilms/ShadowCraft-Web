@@ -46,8 +46,11 @@ export function Brands() {
     <section
       id="trusted"
       ref={sectionRef}
-      className="relative bg-white py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-gradient-to-br from-white via-white to-gray-50 py-32 px-6 overflow-hidden scroll-mt-24"
     >
+      {/* Decorative Elements */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-black/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/3 rounded-full blur-3xl" />
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -56,12 +59,15 @@ export function Brands() {
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
-          <h2 className="text-[10vw] md:text-[6vw] font-bold leading-none tracking-tighter text-black mb-6">
+          <div className="mb-4 inline-block px-4 py-2 bg-amber-400/10 rounded-lg border border-amber-400/20">
+            <p className="text-xs tracking-[0.3em] text-amber-600 uppercase font-semibold">Partnerships</p>
+          </div>
+          <h2 className="text-[clamp(2.2rem,10vw,6rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-black mb-6">
             TRUSTED BY
             <br />
             THE BEST
           </h2>
-          <div className="w-24 h-[2px] bg-black mx-auto" />
+          <div className="w-32 h-1 bg-gradient-to-r from-black/0 via-black to-black/0 mx-auto" />
         </motion.div>
 
         {/* Brand Grid with Invert Hover Effect */}
@@ -76,7 +82,7 @@ export function Brands() {
               onMouseLeave={() => setHoveredIndex(null)}
               className={`
                 relative aspect-video flex items-center justify-center border-2 
-                transition-all duration-500 cursor-pointer overflow-hidden
+                transition-all duration-500 cursor-pointer overflow-hidden rounded-lg shadow-md hover:shadow-xl
                 ${
                   hoveredIndex === index
                     ? 'bg-black border-black'
