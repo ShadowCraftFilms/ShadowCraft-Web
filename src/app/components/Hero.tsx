@@ -1,0 +1,104 @@
+import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
+
+export function Hero() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <section className="relative h-screen w-full overflow-hidden bg-black">
+      {/* Film Grain Overlay */}
+      <div className="absolute inset-0 z-10 opacity-40 mix-blend-overlay pointer-events-none">
+        <div className="grain-animation w-full h-full" />
+      </div>
+
+      {/* Cinematic Background with Parallax */}
+      <motion.div
+        className="absolute inset-0"
+        style={{
+          transform: `translateY(${scrollY * 0.5}px)`,
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black z-10" />
+        <img
+          src="https://images.unsplash.com/photo-1667907988166-12dd135f8349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBibGFjayUyMHdoaXRlJTIwc3BvdGxpZ2h0JTIwc21va2V8ZW58MXx8fHwxNzcxNTI3NzQ0fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+          alt="Cinematic background"
+          className="w-full h-full object-cover grayscale"
+        />
+      </motion.div>
+
+      {/* Light Leak Effect */}
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-radial from-white/10 to-transparent blur-3xl opacity-30 z-20" />
+
+      {/* Hero Content */}
+      <div className="relative z-30 h-full flex items-center justify-center px-6">
+        <div className="max-w-7xl mx-auto text-center">
+          {/* Glitch Text Effect */}
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: [0.6, 0.05, 0.01, 0.9] }}
+            className="relative"
+          >
+            <h1 className="text-[12vw] md:text-[10vw] lg:text-[8.5vw] font-bold leading-[0.9] tracking-tighter text-white mb-8 glitch-text">
+              WE DON'T
+              <br />
+              SHOOT VIDEOS.
+              <br />
+              <span className="text-transparent stroke-text">WE CREATE</span>
+              <br />
+              CINEMA.
+            </h1>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="text-lg md:text-xl lg:text-2xl text-gray-300 font-light tracking-[0.3em] uppercase mb-12"
+          >
+            Film · Art · Legacy
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+          >
+            <button className="group relative px-12 py-4 border border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black">
+              <span className="relative z-10">Explore Our Work</span>
+              <div className="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+            </button>
+          </motion.div>
+
+          {/* Vertical Text */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 1 }}
+            className="absolute left-8 top-1/2 -translate-y-1/2 hidden lg:block"
+          >
+            <p className="text-white/40 text-xs tracking-[0.5em] uppercase [writing-mode:vertical-lr] rotate-180">
+              Award Winning Studio
+            </p>
+          </motion.div>
+
+          {/* Scroll Indicator */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="absolute bottom-12 left-1/2 -translate-x-1/2"
+          >
+            <div className="w-[1px] h-20 bg-gradient-to-b from-white to-transparent animate-pulse" />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
