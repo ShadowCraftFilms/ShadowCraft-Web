@@ -75,10 +75,10 @@ export function Contact() {
                       Email
                     </p>
                     <a
-                      href="mailto:hello@filmhouse.com"
+                      href="Nitin@shadowcraftfilms.com"
                       className="text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
                     >
-                      hello@filmhouse.com
+                      Nitin@shadowcraftfilms.com
                     </a>
                   </div>
                 </div>
@@ -93,12 +93,20 @@ export function Contact() {
                     <p className="text-white/40 text-xs tracking-[0.2em] uppercase mb-2">
                       Phone
                     </p>
-                    <a
-                      href="tel:+1234567890"
-                      className="text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
-                    >
-                      +1 (234) 567-890
-                    </a>
+                    <div className="space-y-2">
+                      <a
+                        href="tel:+918800563203"
+                        className="block text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
+                      >
+                        +91 88005 63203
+                      </a>
+                      <a
+                        href="tel:+917503399203"
+                        className="block text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
+                      >
+                        +91 75033 99203
+                      </a>
+                    </div>
                   </div>
                 </div>
                 <div className="h-[1px] bg-white/10 group-hover:bg-white/30 transition-colors duration-300" />
