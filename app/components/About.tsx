@@ -37,8 +37,8 @@ export function About() {
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
             transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
           >
-            <div className="mb-2 inline-block px-4 py-2 bg-amber-400/10 rounded-lg border border-amber-400/20">
-              <p className="text-xs tracking-[0.3em] text-amber-600 uppercase font-semibold">Our Philosophy</p>
+            <div className="mb-2 inline-block px-4 py-2 bg-black/10 rounded-lg border border-black/20">
+              <p className="text-xs tracking-[0.3em] text-black uppercase font-semibold">Our Philosophy</p>
             </div>
             <h2 className="text-[clamp(2.4rem,15vw,8rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.85] tracking-tighter text-black mb-8">
               OUR
@@ -123,9 +123,9 @@ export function About() {
               initial={{ opacity: 0, y: 50 }}
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
               transition={{ duration: 0.8, delay: 0.6 + index * 0.2 }}
-              className="group relative border border-black/10 p-6 hover:bg-black hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-500 rounded-lg bg-white/50 backdrop-blur-sm"
+              className="group relative border border-black/10 p-6 hover:bg-black hover:border-white hover:shadow-lg hover:shadow-white/20 transition-all duration-500 rounded-lg bg-white/50 backdrop-blur-sm"
             >
-              <div className="text-6xl font-bold text-black/5 group-hover:text-amber-400/10 mb-3 transition-colors duration-500">
+              <div className="text-6xl font-bold text-black/5 group-hover:text-white/10 mb-3 transition-colors duration-500">
                 {value.number}
               </div>
               <h3 className="text-lg font-bold mb-3 text-black group-hover:text-white transition-colors duration-500">

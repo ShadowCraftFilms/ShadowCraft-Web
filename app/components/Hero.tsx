@@ -98,9 +98,9 @@ export function Hero() {
             }
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <button className="group relative px-12 py-4 border-2 border-amber-400 text-amber-400 uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black hover:border-amber-500 rounded-lg shadow-lg shadow-amber-500/20 hover:shadow-2xl hover:shadow-amber-500/40 hover:scale-105">
+            <button className="group relative px-12 py-4 border-2 border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black hover:border-white rounded-lg shadow-lg shadow-white/20 hover:shadow-2xl hover:shadow-white/40 hover:scale-105">
               <a href="#work"><span className="relative z-10 flex items-center justify-center gap-2">Explore Our Work</span></a>
-              <div className="absolute inset-0 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white to-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </button>
           </motion.div>
 

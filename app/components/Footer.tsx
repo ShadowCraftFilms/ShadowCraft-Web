@@ -84,7 +84,7 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="group relative p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300 rounded-lg hover:shadow-xl hover:shadow-amber-500/30"
+                  className="group relative p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300 rounded-lg hover:shadow-xl hover:shadow-white/30"
                   rel="noreferrer"
                   target="_blank"
                   whileHover={{ scale: 1.1 }}

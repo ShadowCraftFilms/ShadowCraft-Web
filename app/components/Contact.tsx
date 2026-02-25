@@ -42,8 +42,8 @@ export function Contact() {
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
-          <div className="inline-block mb-8 px-6 py-2 bg-amber-400/10 border border-amber-400/30 rounded-lg">
-            <p className="text-amber-400 text-xs tracking-[0.4em] uppercase font-semibold">
+          <div className="inline-block mb-8 px-6 py-2 bg-white/10 border border-white/30 rounded-lg">
+            <p className="text-white text-xs tracking-[0.4em] uppercase font-semibold">
               The Final Frame
             </p>
           </div>
@@ -136,7 +136,7 @@ export function Contact() {
                       <a
                         href="https://www.instagram.com/nitingoyalcam"
                         aria-label="Instagram"
-                        className="group/social p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300"
+                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -145,7 +145,7 @@ export function Contact() {
                       <a
                         href="https://m.imdb.com/name/nm12678088/"
                         aria-label="IMDb"
-                        className="group/social p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300"
+                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -156,7 +156,7 @@ export function Contact() {
                       <a
                         href="https://www.linkedin.com/in/nitingoyalcam/"
                         aria-label="LinkedIn"
-                        className="group/social p-3 border border-white/20 hover:border-amber-400 hover:bg-amber-400 transition-all duration-300"
+                        className="group/social p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
                         rel="noreferrer"
                         target="_blank"
                       >

@@ -179,9 +179,9 @@ export function Work() {
           transition={{ duration: 1 }}
           className="mb-20"
         >
-          <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 bg-amber-400/10 rounded-lg border border-amber-400/30">
-            <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse shadow-lg shadow-amber-500/50"></span>
-            <p className="text-amber-400 text-xs tracking-[0.3em] uppercase font-semibold">Portfolio</p>
+          <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 bg-white/10 rounded-lg border border-white/30">
+            <span className="w-2 h-2 bg-white rounded-full animate-pulse shadow-lg shadow-white/50"></span>
+            <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Portfolio</p>
           </div>
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-[clamp(2.4rem,12vw,8rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-white">
@@ -210,9 +210,11 @@ export function Work() {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 [perspective:900px]">
                 {section.projects.map((project, projectIndex) => {
                   const uniqueIndex = sectionIndex * 100 + projectIndex;
+                  const isHovered = hoveredIndex === uniqueIndex;
+                  const isDimmed = hoveredIndex !== null && !isHovered;
 
                   return (
                     <motion.a
@@ -233,10 +235,16 @@ export function Work() {
                       }}
                       onMouseEnter={() => setHoveredIndex(uniqueIndex)}
                       onMouseLeave={() => setHoveredIndex(null)}
-                      className="group relative aspect-[3/4] overflow-hidden cursor-pointer transition-shadow duration-500 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
+                      className={`group relative aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 will-change-transform transform-gpu [transform-style:preserve-3d] hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)] ${
+                        isHovered
+                          ? 'z-10 shadow-[0_60px_140px_rgba(0,0,0,0.75)] [transform:translateY(-28px)_scale(1.14)_rotateX(12deg)_rotateY(-12deg)_translateZ(40px)]'
+                          : isDimmed
+                            ? 'blur-[2px] opacity-70 [transform:translateY(0)_scale(0.98)_rotateX(0deg)_rotateY(0deg)_translateZ(0)]'
+                            : '[transform:translateY(0)_scale(1)_rotateX(0deg)_rotateY(0deg)_translateZ(0)]'
+                      }`}
                     >
                       {/* Image Layer (NO TRANSFORM AT ALL) */}
-                      <div className="absolute inset-0">
+                      <div className="absolute inset-0 [transform:translateZ(30px)]">
                         <img
                           src={project.image}
                           alt={project.title}
@@ -262,7 +270,7 @@ export function Work() {
                       </div> */}
 
                       {/* Content Overlay */}
-                      <div className="absolute inset-0 p-6 flex flex-col justify-end pointer-events-none">
+                      <div className="absolute inset-0 p-6 flex flex-col justify-end pointer-events-none [transform:translateZ(50px)]">
                         <motion.div
                           initial={{ y: 20, opacity: 0 }}
                           animate={
@@ -273,7 +281,7 @@ export function Work() {
                           transition={{ duration: 0.3 }}
                           className="mb-4"
                         >
-                          <div className="inline-block bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 px-3 py-1.5 rounded-full mb-3 shadow-lg shadow-amber-500/30">
+                          <div className="inline-block bg-gradient-to-r from-white via-white to-white px-3 py-1.5 rounded-full mb-3 shadow-lg shadow-white/30">
                             <p className="text-black font-bold text-xs tracking-[0.3em] uppercase">
                               {project.category}
                             </p>

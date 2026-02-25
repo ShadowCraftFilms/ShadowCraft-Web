@@ -50,8 +50,8 @@ export function Team() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="mb-16"
-        >          <div className="mb-4 inline-block px-4 py-2 bg-amber-400/10 rounded-lg border border-amber-400/30">
-            <p className="text-amber-400 text-xs tracking-[0.3em] uppercase font-semibold">Meet The Visionary</p>
+        >          <div className="mb-4 inline-block px-4 py-2 bg-white/10 rounded-lg border border-white/30">
+            <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Meet The Visionary</p>
           </div>          <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white mb-6">
             OUR FOUNDER
           </h2>
@@ -65,7 +65,7 @@ export function Team() {
           initial={{ opacity: 0, y: 80 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
           transition={{ duration: 0.9, delay: 0.2 }}
-          className="relative overflow-hidden border-2 border-amber-400/30 bg-gradient-to-br from-white/10 to-white/0 rounded-xl shadow-2xl shadow-amber-500/10 backdrop-blur-sm hover:border-amber-400/50 hover:shadow-amber-500/20 transition-all duration-500"
+          className="relative overflow-hidden border-2 border-white/30 bg-gradient-to-br from-white/10 to-white/0 rounded-xl shadow-2xl shadow-white/10 backdrop-blur-sm hover:border-white/50 hover:shadow-white/20 transition-all duration-500"
         >
           <div className="grid md:grid-cols-[1.1fr_1.9fr]">
             <div className="relative min-h-[320px] md:min-h-[420px]">
