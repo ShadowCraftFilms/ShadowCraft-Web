@@ -30,14 +30,15 @@ export function Team() {
       ref={sectionRef}
       className="relative bg-black py-32 px-6 overflow-hidden scroll-mt-24"
     >
-      {/* Subtle Grid Pattern */}
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-50" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
+      {/* Horizontal Line Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage:
-              'linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)',
-            backgroundSize: '50px 50px',
+            backgroundImage: 'repeating-linear-gradient(0deg, white 0px, white 1px, transparent 1px, transparent 12px)',
           }}
         />
       </div>
@@ -49,8 +50,9 @@ export function Team() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="mb-16"
-        >
-          <h2 className="text-[clamp(2.4rem,12vw,8rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-white mb-6">
+        >          <div className="mb-4 inline-block px-4 py-2 bg-white/10 rounded-lg border border-white/30">
+            <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Meet The Visionary</p>
+          </div>          <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white mb-6">
             OUR FOUNDER
           </h2>
           <p className="text-xl md:text-2xl text-white/60 font-light max-w-2xl">
@@ -63,7 +65,7 @@ export function Team() {
           initial={{ opacity: 0, y: 80 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
           transition={{ duration: 0.9, delay: 0.2 }}
-          className="relative overflow-hidden border border-white/10 bg-white/5"
+          className="relative overflow-hidden border-2 border-white/30 bg-gradient-to-br from-white/10 to-white/0 rounded-xl shadow-2xl shadow-white/10 backdrop-blur-sm hover:border-white/50 hover:shadow-white/20 transition-all duration-500"
         >
           <div className="grid md:grid-cols-[1.1fr_1.9fr]">
             <div className="relative min-h-[320px] md:min-h-[420px]">
@@ -72,12 +74,12 @@ export function Team() {
                 alt="Shadowcraft Films founder"
                 fill
                 priority
-                className="object-cover grayscale"
+                className="object-cover grayscale brightness-85 hover:brightness-95 transition-all duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
             </div>
-            <div className="p-10 md:p-12 flex flex-col justify-center">
-              <p className="text-lg md:text-2xl text-white/75 leading-relaxed font-light">
+            <div className="p-10 md:p-12 flex flex-col justify-center bg-gradient-to-br from-white/10 to-transparent">
+              <p className="text-lg md:text-2xl text-white/80 leading-relaxed font-light">
                 <span className="block mb-4">
                   I love the challenge of telling your story in visual form and
                   getting people to feel something.

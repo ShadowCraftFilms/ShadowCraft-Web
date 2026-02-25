@@ -56,7 +56,8 @@ export function Hero() {
       </motion.div>
 
       {/* Light Leak Effect */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-radial from-white/10 to-transparent blur-3xl opacity-30 z-20" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-radial from-white/15 to-transparent blur-3xl opacity-40 z-20" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
 
       {/* Hero Content */}
       <div className="relative z-30 h-full flex items-center justify-center px-6">
@@ -97,9 +98,9 @@ export function Hero() {
             }
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <button className="group relative px-12 py-4 border border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black">
-              <a href="#work"><span className="relative z-10">Explore Our Work</span></a>
-              <div className="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+            <button className="group relative px-12 py-4 border-2 border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black hover:border-white rounded-lg shadow-lg shadow-white/20 hover:shadow-2xl hover:shadow-white/40 hover:scale-105">
+              <a href="#work"><span className="relative z-10 flex items-center justify-center gap-2">Explore Our Work</span></a>
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white to-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </button>
           </motion.div>
 

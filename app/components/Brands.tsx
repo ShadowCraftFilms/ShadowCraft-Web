@@ -1,7 +1,25 @@
 'use client';
 
+import Image from 'next/image';
+import aqualensLogo from '../images/brand-logos/aqualens-logo.png';
+import ceatLogo from '../images/brand-logos/ceat-logo.png';
+import disneyLogo from '../images/brand-logos/disney-logo.png';
+import fnpLogo from '../images/brand-logos/fnp-logo.png';
+import kukufmLogo from '../images/brand-logos/kukufm-logo.png';
+import minitvLogo from '../images/brand-logos/minitv-logo.png';
+import netflixLogo from '../images/brand-logos/netflix-logo.png';
+import nissanLogo from '../images/brand-logos/nissan-logo.png';
+import qaaduLogo from '../images/brand-logos/qaadu-logo.png';
+import samsungLogo from '../images/brand-logos/samsung-logo.png';
+import sonymusicLogo from '../images/brand-logos/sonymusic-logo.png';
+import springtekLogo from '../images/brand-logos/springtek-logo.png';
+import tseriesLogo from '../images/brand-logos/tseries-logo.png';
+import twinstringsLogo from '../images/brand-logos/twinstrings-logo.png';
+import trustedByBackground from '../images/trusted-by-background.png';
+import zee5Logo from '../images/brand-logos/zee5-logo.png';
+import zeemusicLogo from '../images/brand-logos/zeemusic-logo.png';
 import { motion } from 'motion/react';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function Brands() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -24,30 +42,34 @@ export function Brands() {
   }, []);
 
   const brands = [
-    'NETFLIX',
-    'DISNEY+',
-    'ZEE5',
-    'MINI TV',
-    'T-SERIES',
-    'ZEE MUSIC CO.',
-    'SONY MUSIC',
-    'TWIN STRINGS',
-    'KUKU FM',
-    'AQUALENS',
-    'QAADU',
-    'SPRINGTEK',
-    'SAMSUNG',
-    'FNP',
-    'NISSAN',
-    'CEAT',
+    { name: 'NETFLIX', logo: netflixLogo },
+    { name: 'T-SERIES', logo: tseriesLogo },
+    { name: 'ZEE5', logo: zee5Logo },
+    { name: 'MINI TV', logo: minitvLogo },
+    { name: 'DISNEY+', logo: disneyLogo },
+    { name: 'ZEE MUSIC CO.', logo: zeemusicLogo },
+    { name: 'SONY MUSIC', logo: sonymusicLogo },
+    { name: 'TWIN STRINGS', logo: twinstringsLogo },
+    { name: 'KUKU FM', logo: kukufmLogo },
+    { name: 'AQUALENS', logo: aqualensLogo },
+    { name: 'QAADU', logo: qaaduLogo },
+    { name: 'SPRINGTEK', logo: springtekLogo },
+    { name: 'SAMSUNG', logo: samsungLogo },
+    { name: 'FNP', logo: fnpLogo },
+    { name: 'NISSAN', logo: nissanLogo },
+    { name: 'CEAT', logo: ceatLogo },
   ];
 
   return (
     <section
       id="trusted"
       ref={sectionRef}
-      className="relative bg-white py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-cover bg-center bg-no-repeat py-32 px-6 overflow-hidden scroll-mt-24"
+      style={{ backgroundImage: `url(${trustedByBackground.src})` }}
     >
+      {/* Decorative Elements */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-black/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/3 rounded-full blur-3xl" />
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -56,12 +78,15 @@ export function Brands() {
           transition={{ duration: 1 }}
           className="text-center mb-20"
         >
+          <div className="mb-4 inline-block px-4 py-2 bg-black/10 rounded-lg border border-black/20">
+            <p className="text-xs tracking-[0.3em] text-black uppercase font-semibold">Partnerships</p>
+          </div>
           <h2 className="text-[clamp(2.2rem,10vw,6rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-black mb-6">
             TRUSTED BY
             <br />
             THE BEST
           </h2>
-          <div className="w-24 h-[2px] bg-black mx-auto" />
+          <div className="w-32 h-1 bg-gradient-to-r from-black/0 via-black to-black/0 mx-auto" />
         </motion.div>
 
         {/* Brand Grid with Invert Hover Effect */}
@@ -76,12 +101,8 @@ export function Brands() {
               onMouseLeave={() => setHoveredIndex(null)}
               className={`
                 relative aspect-video flex items-center justify-center border-2 
-                transition-all duration-500 cursor-pointer overflow-hidden
-                ${
-                  hoveredIndex === index
-                    ? 'bg-black border-black'
-                    : 'bg-white border-black'
-                }
+                transition-all duration-500 cursor-pointer overflow-hidden rounded-lg shadow-md hover:shadow-xl
+                bg-black border-black
               `}
             >
               {/* Background Slide Effect */}
@@ -92,27 +113,38 @@ export function Brands() {
                 `}
               />
 
-              {/* Brand Name */}
-              <p
-                className={`
-                  relative z-10 text-xl md:text-2xl font-bold tracking-tighter transition-all duration-500
-                  ${hoveredIndex === index ? 'text-white' : 'text-black'}
-                `}
-              >
-                {brand}
-              </p>
+              <div className="relative z-10 flex h-full w-full items-center justify-center">
+                <p
+                  className={`
+                    absolute text-xl md:text-2xl font-bold tracking-tighter transition-all duration-500
+                    ${hoveredIndex === index ? 'text-white opacity-0 scale-95' : 'text-white opacity-100 scale-100'}
+                  `}
+                >
+                  {brand.name}
+                </p>
+                <Image
+                  src={brand.logo}
+                  alt={brand.name}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  className={`
+                    absolute object-contain p-2 transition-all duration-500
+                    ${hoveredIndex === index ? 'opacity-100 scale-110' : 'opacity-0 scale-95'}
+                  `}
+                />
+              </div>
 
               {/* Corner Accents */}
               <div
                 className={`
                   absolute top-2 left-2 w-4 h-4 border-l border-t transition-colors duration-500
-                  ${hoveredIndex === index ? 'border-white' : 'border-black/20'}
+                  ${hoveredIndex === index ? 'border-white' : 'border-white/20'}
                 `}
               />
               <div
                 className={`
                   absolute bottom-2 right-2 w-4 h-4 border-r border-b transition-colors duration-500
-                  ${hoveredIndex === index ? 'border-white' : 'border-black/20'}
+                  ${hoveredIndex === index ? 'border-white' : 'border-white/20'}
                 `}
               />
             </motion.div>

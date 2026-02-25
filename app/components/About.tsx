@@ -28,12 +28,6 @@ export function About() {
       ref={sectionRef}
       className="relative bg-white py-32 px-6 overflow-hidden scroll-mt-24"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'repeating-linear-gradient(0deg, #000 0px, #000 1px, transparent 1px, transparent 4px)',
-        }} />
-      </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Manifesto Header */}
@@ -43,6 +37,9 @@ export function About() {
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
             transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
           >
+            <div className="mb-2 inline-block px-4 py-2 bg-black/10 rounded-lg border border-black/20">
+              <p className="text-xs tracking-[0.3em] text-black uppercase font-semibold">Our Philosophy</p>
+            </div>
             <h2 className="text-[clamp(2.4rem,15vw,8rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.85] tracking-tighter text-black mb-8">
               OUR
               <br />
@@ -76,7 +73,7 @@ export function About() {
           initial={{ opacity: 0, y: 100 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
           transition={{ duration: 1.2, delay: 0.4 }}
-          className="relative mb-32 bg-black p-12 md:p-20 -mx-6 md:mx-0 md:-mr-20"
+          className="relative mb-32 bg-gradient-to-br from-black via-black to-black/95 p-12 md:p-20 -mx-6 md:mx-0 md:-mr-20 border border-white/10 shadow-2xl"
         >
           <div className="absolute top-0 left-0 text-[20vw] md:text-[15vw] font-bold text-white/5 leading-none">
             "
@@ -126,9 +123,9 @@ export function About() {
               initial={{ opacity: 0, y: 50 }}
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
               transition={{ duration: 0.8, delay: 0.6 + index * 0.2 }}
-              className="group relative border border-black/10 p-6 hover:bg-black hover:border-black transition-all duration-500"
+              className="group relative border border-black/10 p-6 hover:bg-black hover:border-white hover:shadow-lg hover:shadow-white/20 transition-all duration-500 rounded-lg bg-white/50 backdrop-blur-sm"
             >
-              <div className="text-6xl font-bold text-black/5 group-hover:text-white/5 mb-3 transition-colors duration-500">
+              <div className="text-6xl font-bold text-black/5 group-hover:text-white/10 mb-3 transition-colors duration-500">
                 {value.number}
               </div>
               <h3 className="text-lg font-bold mb-3 text-black group-hover:text-white transition-colors duration-500">

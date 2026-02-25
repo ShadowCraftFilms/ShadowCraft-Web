@@ -1,28 +1,44 @@
-import { Instagram, Linkedin } from 'lucide-react';
+'use client';
+
+import { Instagram, Linkedin, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export function Footer() {
   return (
-    <footer className="relative bg-black border-t border-white/10 py-16 px-6">
-      <div className="max-w-7xl mx-auto">
+    <footer className="relative bg-gradient-to-b from-black via-black/98 to-black border-t border-white/10 py-20 px-6">
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
+      
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Main Footer Content */}
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
+        <div className="grid md:grid-cols-4 gap-16 mb-20">
           {/* Brand */}
-          <div className="md:col-span-2">
-            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tighter">
-              SHADOWCRAFT FILMS
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: false }}
+            className="md:col-span-2"
+          >
+            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tighter leading-tight">
+              SHADOWCRAFT<br/>FILMS
             </h3>
-            <p className="text-white/60 leading-relaxed max-w-md">
+            <p className="text-white/70 leading-relaxed max-w-md font-light">
               Crafting cinematic excellence since 2010. Every frame tells a story,
               every story becomes a legacy.
             </p>
-          </div>
+          </motion.div>
 
           {/* Quick Links */}
-          <div>
-            <h4 className="text-white/40 text-xs tracking-[0.3em] uppercase mb-6">
-              Navigation
-            </h4>
-            <ul className="space-y-3">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: false }}
+          >
+            <h4 className="text-white/40 text-xs tracking-[0.3em] uppercase mb-8 font-semibold">Navigation</h4>
+            <ul className="space-y-4">
               {[
                 { label: 'Home', href: '#home' },
                 { label: 'About', href: '#about' },
@@ -33,21 +49,25 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-white hover:text-white/60 transition-colors duration-300 text-lg"
+                    className="text-white/80 hover:text-white transition-all duration-300 flex items-center gap-2 group text-base font-light"
                   >
                     {link.label}
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300" />
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Connect */}
-          <div>
-            <h4 className="text-white/40 text-xs tracking-[0.3em] uppercase mb-6">
-              Connect
-            </h4>
-            <div className="flex flex-wrap gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: false }}
+          >
+            <h4 className="text-white/40 text-xs tracking-[0.3em] uppercase mb-8 font-semibold">Connect</h4>
+            <div className="flex flex-wrap gap-4">
               {[
                 {
                   Icon: Instagram,
@@ -60,40 +80,42 @@ export function Footer() {
                   href: 'https://www.linkedin.com/in/nitingoyalcam/',
                 },
               ].map(({ Icon, label, href }) => (
-                <a
+                <motion.a
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="group p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300"
+                  className="group relative p-3 border border-white/20 hover:border-white hover:bg-white transition-all duration-300 rounded-lg hover:shadow-xl hover:shadow-white/30"
                   rel="noreferrer"
                   target="_blank"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   <Icon className="w-5 h-5 text-white group-hover:text-black transition-colors duration-300" />
-                </a>
+                </motion.a>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Divider */}
-        <div className="h-[1px] bg-white/10 mb-8" />
+        <div className="h-[1px] bg-gradient-to-r from-white/0 via-white/10 to-white/0 mb-12" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-white/40 text-sm">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+          <p className="text-white/50 text-sm font-light">
             © {new Date().getFullYear()} Shadowcraft Films. All rights reserved.
           </p>
 
-          <div className="flex gap-8">
+          <div className="flex gap-10">
             <a
               href="#"
-              className="text-white/40 hover:text-white text-sm transition-colors duration-300"
+              className="text-white/50 hover:text-white text-sm transition-colors duration-300 font-light"
             >
               Privacy Policy
             </a>
             <a
               href="#"
-              className="text-white/40 hover:text-white text-sm transition-colors duration-300"
+              className="text-white/50 hover:text-white text-sm transition-colors duration-300 font-light"
             >
               Terms of Service
             </a>
@@ -101,8 +123,8 @@ export function Footer() {
         </div>
 
         {/* Final Statement */}
-        <div className="mt-12 text-center">
-          <p className="text-white/20 text-xs tracking-[0.5em] uppercase">
+        <div className="mt-16 text-center">
+          <p className="text-white/20 text-xs tracking-[0.5em] uppercase font-light">
             Cinema is Forever
           </p>
         </div>

@@ -162,8 +162,11 @@ export function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-black py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-gradient-to-b from-black via-black to-black/95 py-32 px-6 overflow-hidden scroll-mt-24"
     >
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
       {/* Film Strip Effect */}
       <div className="absolute top-0 left-0 w-full h-8 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
@@ -176,6 +179,10 @@ export function Work() {
           transition={{ duration: 1 }}
           className="mb-20"
         >
+          <div className="mb-6 inline-flex items-center gap-3 px-4 py-2 bg-white/10 rounded-lg border border-white/30">
+            <span className="w-2 h-2 bg-white rounded-full animate-pulse shadow-lg shadow-white/50"></span>
+            <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Portfolio</p>
+          </div>
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-[clamp(2.4rem,12vw,8rem)] font-bold leading-[1.1] sm:leading-[1.05] md:leading-none tracking-tighter text-white">
               OUR WORK
@@ -203,9 +210,11 @@ export function Work() {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 [perspective:900px]">
                 {section.projects.map((project, projectIndex) => {
                   const uniqueIndex = sectionIndex * 100 + projectIndex;
+                  const isHovered = hoveredIndex === uniqueIndex;
+                  const isDimmed = hoveredIndex !== null && !isHovered;
 
                   return (
                     <motion.a
@@ -226,20 +235,24 @@ export function Work() {
                       }}
                       onMouseEnter={() => setHoveredIndex(uniqueIndex)}
                       onMouseLeave={() => setHoveredIndex(null)}
-                      onFocus={() => setHoveredIndex(uniqueIndex)}
-                      onBlur={() => setHoveredIndex(null)}
-                      className="group relative aspect-[3/4] min-h-[360px] sm:min-h-0 overflow-hidden cursor-pointer transition-shadow duration-500 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
+                      className={`group relative aspect-[3/4] overflow-hidden cursor-pointer transition-all duration-500 will-change-transform transform-gpu [transform-style:preserve-3d] hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)] ${
+                        isHovered
+                          ? 'z-10 shadow-[0_60px_140px_rgba(0,0,0,0.75)] [transform:translateY(-28px)_scale(1.14)_rotateX(12deg)_rotateY(-12deg)_translateZ(40px)]'
+                          : isDimmed
+                            ? 'blur-[2px] opacity-70 [transform:translateY(0)_scale(0.98)_rotateX(0deg)_rotateY(0deg)_translateZ(0)]'
+                            : '[transform:translateY(0)_scale(1)_rotateX(0deg)_rotateY(0deg)_translateZ(0)]'
+                      }`}
                     >
                       {/* Image Layer (NO TRANSFORM AT ALL) */}
-                      <div className="absolute inset-0">
+                      <div className="absolute inset-0 [transform:translateZ(30px)]">
                         <img
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover 
-                             grayscale brightness-75 
+                             grayscale-0 brightness-100 saturate-125
                              transition-all duration-700 ease-out 
-                             group-hover:grayscale-0 
-                             group-hover:brightness-100"
+                             group-hover:brightness-110 
+                             group-hover:saturate-150"
                         />
 
                         {/* Gradient Overlay */}
@@ -257,7 +270,7 @@ export function Work() {
                       </div> */}
 
                       {/* Content Overlay */}
-                      <div className="absolute inset-0 p-6 flex flex-col justify-end pointer-events-none">
+                      <div className="absolute inset-0 p-6 flex flex-col justify-end pointer-events-none [transform:translateZ(50px)]">
                         <motion.div
                           initial={{ y: 20, opacity: 0 }}
                           animate={
@@ -268,9 +281,11 @@ export function Work() {
                           transition={{ duration: 0.3 }}
                           className="mb-4"
                         >
-                          <p className="text-white/60 text-sm tracking-[0.3em] uppercase mb-2">
-                            {project.category}
-                          </p>
+                          <div className="inline-block bg-gradient-to-r from-white via-white to-white px-3 py-1.5 rounded-full mb-3 shadow-lg shadow-white/30">
+                            <p className="text-black font-bold text-xs tracking-[0.3em] uppercase">
+                              {project.category}
+                            </p>
+                          </div>
                           {project.description ? (
                             <p className="text-white/80 text-sm leading-relaxed">
                               {project.description}
