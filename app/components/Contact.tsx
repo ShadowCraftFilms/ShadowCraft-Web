@@ -7,11 +7,27 @@ import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
 export function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (touchDevice && sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        } else if (!touchDevice) {
+          setIsVisible(false);
+        }
       },
       { threshold: 0.2 }
     );

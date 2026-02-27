@@ -8,11 +8,27 @@ import founderImage from '../images/founder.png';
 export function Team() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (touchDevice && sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        } else if (!touchDevice) {
+          setIsVisible(false);
+        }
       },
       { threshold: 0.1 }
     );
@@ -65,7 +81,7 @@ export function Team() {
           initial={{ opacity: 0, y: 80 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
           transition={{ duration: 0.9, delay: 0.2 }}
-          className="relative overflow-hidden border-2 border-white/30 bg-gradient-to-br from-white/10 to-white/0 rounded-xl shadow-2xl shadow-white/10 backdrop-blur-sm hover:border-white/50 hover:shadow-white/20 transition-all duration-500"
+          className="relative touch-no-hover overflow-hidden border-2 border-white/30 bg-gradient-to-br from-white/10 to-white/0 rounded-xl shadow-2xl shadow-white/10 backdrop-blur-sm hover:border-white/50 hover:shadow-white/20 transition-all duration-500"
         >
           <div className="grid md:grid-cols-[1.1fr_1.9fr]">
             <div className="relative min-h-[240px] sm:min-h-[320px] md:min-h-[420px]">

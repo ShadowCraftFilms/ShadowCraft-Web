@@ -2,9 +2,22 @@
 
 import { Instagram, Linkedin, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import shadowcraftLogo from '../images/shadowcraftfilms-logo.jpeg';
 
 export function Footer() {
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+  }, []);
+
   return (
     <footer className="relative bg-gradient-to-b from-black via-black/98 to-black border-t border-white/10 py-16 md:py-20 px-4 sm:px-6">
       {/* Decorative Elements */}
@@ -19,7 +32,7 @@ export function Footer() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: false }}
+            viewport={{ once: isTouch }}
             className="md:col-span-2"
           >
             <img
@@ -38,7 +51,7 @@ export function Footer() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: false }}
+            viewport={{ once: isTouch }}
           >
             <h4 className="text-white/40 text-xs tracking-[0.3em] uppercase mb-8 font-semibold">Navigation</h4>
             <ul className="space-y-4">
@@ -67,7 +80,7 @@ export function Footer() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: false }}
+            viewport={{ once: isTouch }}
           >
             <h4 className="text-white/40 text-xs tracking-[0.3em] uppercase mb-8 font-semibold">Connect</h4>
             <div className="flex flex-wrap gap-4">

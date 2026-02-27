@@ -11,8 +11,21 @@ export function Work() {
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+    if (touchDevice) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => setIsVisible(entry.isIntersecting),
       { threshold: 0.1 }
@@ -153,11 +166,31 @@ export function Work() {
 
   let globalProjectIndex = 0;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType !== 'mouse') {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setMouse({ x, y });
+  };
+
+  const handlePointerEnter = (
+    index: number,
+    e: React.PointerEvent<HTMLAnchorElement>
+  ) => {
+    if (e.pointerType !== 'mouse') {
+      return;
+    }
+    setHoveredIndex(index);
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType !== 'mouse') {
+      return;
+    }
+    setHoveredIndex(null);
   };
 
   return (
@@ -177,8 +210,8 @@ export function Work() {
 
         {/* HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          initial={isTouch ? false : { opacity: 0, y: 60 }}
+          animate={isVisible || isTouch ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
           className="mb-16 md:mb-32"
         >
@@ -198,8 +231,8 @@ export function Work() {
           <div key={sectionData.section} className="mb-20 md:mb-32">
             {/* SECTION HEADING */}
             <motion.h3
-              initial={{ opacity: 0, x: -50 }}
-              animate={isVisible ? { opacity: 1, x: 0 } : {}}
+              initial={isTouch ? false : { opacity: 0, x: -50 }}
+              animate={isVisible || isTouch ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
               className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-8 sm:mb-12 tracking-tight"
             >
@@ -225,14 +258,14 @@ export function Work() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredIndex(currentIndex)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    onMouseMove={handleMouseMove}
-                    initial={{ opacity: 0, y: 100 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : {}}
+                    onPointerEnter={(e) => handlePointerEnter(currentIndex, e)}
+                    onPointerLeave={handlePointerLeave}
+                    onPointerMove={handlePointerMove}
+                    initial={isTouch ? false : { opacity: 0, y: 100 }}
+                    animate={isVisible || isTouch ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 1.2, delay: index * 0.2 }}
                     className={`
-                      group relative aspect-[3/4] rounded-2xl overflow-hidden
+                      group touch-no-hover relative aspect-[3/4] rounded-2xl overflow-hidden
                       transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
                       will-change-transform transform-gpu
                       ${isHovered ? 'z-40 scale-[1.1]' : ''}

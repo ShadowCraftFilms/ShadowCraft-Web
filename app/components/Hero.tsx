@@ -7,6 +7,7 @@ export function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(true);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -15,9 +16,24 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (touchDevice && sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        } else if (!touchDevice) {
+          setIsVisible(false);
+        }
       },
       { threshold: 0.2 }
     );

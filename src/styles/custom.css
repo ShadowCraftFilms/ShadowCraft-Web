@@ -251,3 +251,14 @@ textarea:focus {
 .monochrome-image:hover {
   filter: grayscale(100%) contrast(1.4) brightness(1);
 }
+
+@media (hover: none) {
+  .touch-no-hover,
+  .touch-no-hover * {
+    transition-duration: 0ms !important;
+  }
+
+  .touch-no-hover {
+    transform: none !important;
+  }
+}

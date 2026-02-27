@@ -40,17 +40,33 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
   return (
     <nav
       className={`fixed top-0 left-0 z-50 w-full transition-transform duration-500 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      <div className="bg-black/80 backdrop-blur-md">
-        <div className="w-full px-6">
+      <div
+        className={`pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
+          isMenuOpen ? 'bg-white' : 'bg-black/80 backdrop-blur-md'
+        }`}
+      >
+        <div className="w-full px-4 sm:px-6">
           <div
-            className={`flex items-center justify-between py-4 border-b transition-colors duration-300 ${
-              hasScrolled ? 'border-white/10' : 'border-transparent'
+            className={`flex items-center justify-between py-3 md:py-4 border-b transition-colors duration-300 ${
+              hasScrolled ? (isMenuOpen ? 'border-black/10' : 'border-white/10') : 'border-transparent'
             }`}
           >
             <a
@@ -66,8 +82,12 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Toggle navigation"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav-overlay"
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className="md:hidden text-white/80 hover:text-white transition-colors"
+              className={`md:hidden transition-colors ${
+                isMenuOpen ? 'text-black' : 'text-white/80 hover:text-white'
+              }`}
             >
               <span className="block h-[2px] w-6 bg-current mb-1" />
               <span className="block h-[2px] w-6 bg-current mb-1" />
@@ -86,17 +106,19 @@ export function Navbar() {
             </div>
           </div>
           <div
+            id="mobile-nav-overlay"
             className={`md:hidden overflow-hidden transition-all duration-300 ${
               isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
             }`}
           >
-            <div className="py-4 flex flex-col gap-4">
-              {navLinks.map((link) => (
+            <div className="py-6 flex flex-col items-center gap-5 text-center">
+              {navLinks.map((link, index) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-white/80 hover:text-white transition-colors duration-300 text-xs uppercase tracking-[0.25em]"
+                  className="text-black text-lg uppercase tracking-[0.2em] transition-all duration-300 hover:text-black/60"
+                  style={{ transitionDelay: isMenuOpen ? `${index * 40}ms` : '0ms' }}
                 >
                   {link.label}
                 </a>

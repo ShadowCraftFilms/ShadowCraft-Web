@@ -25,10 +25,28 @@ export function Brands() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+
     const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (touchDevice && sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        } else if (!touchDevice) {
+          setIsVisible(false);
+        }
+      },
       { threshold: 0.2 }
     );
 
@@ -89,9 +107,17 @@ export function Brands() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isVisible ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.5, delay: index * 0.05 }}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              className="relative aspect-video flex items-center justify-center bg-black border-2 border-black rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.2)] hover:shadow-[0_25px_70px_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer overflow-hidden hover:scale-105 hover:-translate-y-2"
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredIndex(index);
+                }
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') {
+                  setHoveredIndex(null);
+                }
+              }}
+              className="relative touch-no-hover aspect-video flex items-center justify-center bg-black border-2 border-black rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.2)] hover:shadow-[0_25px_70px_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer overflow-hidden hover:scale-105 hover:-translate-y-2"
               style={{ transformStyle: 'preserve-3d' }}
             >
               {/* Background Slide Effect */}

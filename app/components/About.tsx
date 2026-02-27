@@ -6,11 +6,27 @@ import { useEffect, useRef, useState } from 'react';
 export function About() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    const touchDevice =
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      'ontouchstart' in window;
+    setIsTouch(touchDevice);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (touchDevice && sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        } else if (!touchDevice) {
+          setIsVisible(false);
+        }
       },
       { threshold: 0.2 }
     );
@@ -39,7 +55,7 @@ export function About() {
     initial={{ opacity: 0, x: -100 }}
     animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
     transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
-    className="space-y-8 max-w-xl"
+    className="order-2 md:order-1 space-y-8 max-w-xl"
   >
     <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
       We are the ultimate production house, Shadowcraft Films, and we are officially live. 
@@ -63,7 +79,7 @@ export function About() {
     initial={{ opacity: 0, x: 100 }}
     animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
     transition={{ duration: 1, delay: 0.2, ease: [0.6, 0.05, 0.01, 0.9] }}
-    className="flex justify-end"
+    className="order-1 md:order-2 flex justify-start md:justify-end"
   >
     <h2 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.05] tracking-tighter text-black text-left md:text-right">
       ABOUT<br />SHADOWCRAFT
@@ -172,7 +188,7 @@ export function About() {
                 rotateY: 5,
                 transition: { duration: 0.4, type: "spring", stiffness: 300 }
               }}
-              className="group relative border-2 border-black/20 p-5 sm:p-6 hover:bg-gradient-to-br hover:from-gray-900 hover:via-slate-700 hover:to-black hover:border-white transition-all duration-500 rounded-xl bg-gradient-to-br from-white to-gray-50 backdrop-blur-sm shadow-[0_10px_40px_rgb(0,0,0,0.15),0_0_0_1px_rgb(0,0,0,0.05)] hover:shadow-[0_25px_70px_rgb(0,0,0,0.35),0_0_30px_rgb(255,255,255,0.1)] before:absolute before:inset-0 before:bg-gradient-to-tr before:from-transparent before:via-white/5 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500 overflow-hidden before:rounded-xl"
+              className="group touch-no-hover relative border-2 border-black/20 p-5 sm:p-6 hover:bg-gradient-to-br hover:from-gray-900 hover:via-slate-700 hover:to-black hover:border-white transition-all duration-500 rounded-xl bg-gradient-to-br from-white to-gray-50 backdrop-blur-sm shadow-[0_10px_40px_rgb(0,0,0,0.15),0_0_0_1px_rgb(0,0,0,0.05)] hover:shadow-[0_25px_70px_rgb(0,0,0,0.35),0_0_30px_rgb(255,255,255,0.1)] before:absolute before:inset-0 before:bg-gradient-to-tr before:from-transparent before:via-white/5 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500 overflow-hidden before:rounded-xl"
               style={{ perspective: '1000px' }}
             >
               {/* Animated shine effect */}
