@@ -59,7 +59,7 @@ export function Brands() {
     <section
       id="trusted"
       ref={sectionRef}
-      className="relative bg-cover bg-center bg-no-repeat py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-cover bg-center bg-no-repeat py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
       style={{ backgroundImage: `url(${trustedByBackground.src})` }}
     >
       <div className="max-w-7xl mx-auto">
@@ -69,9 +69,9 @@ export function Brands() {
           initial={{ opacity: 0, y: 50 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-20"
         >
-          <h2 className="text-[clamp(2.2rem,10vw,6rem)] font-bold tracking-tighter text-black">
+          <h2 className="text-[clamp(2rem,9vw,6rem)] font-bold tracking-tighter text-black">
             TRUSTED BY
             <br />
             THE BEST
@@ -80,7 +80,7 @@ export function Brands() {
 
         {/* Brand Grid */}
         <div
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8"
           style={{ perspective: '1000px' }}
         >
           {brands.map((brand, index) => (
@@ -105,7 +105,7 @@ export function Brands() {
               <div className="relative z-10 flex h-full w-full items-center justify-center">
                 {/* Brand Name - Visible by default, hidden on hover */}
                 <p
-                  className={`absolute text-xl md:text-2xl font-bold tracking-tighter transition-all duration-500 ${
+                  className={`absolute text-lg sm:text-xl md:text-2xl font-bold tracking-tighter transition-all duration-500 ${
                     hoveredIndex === index
                       ? 'text-white opacity-0 scale-95'
                       : 'text-white opacity-100 scale-100'
@@ -120,7 +120,7 @@ export function Brands() {
                   alt={brand.name}
                   fill
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  className={`absolute object-contain p-4 transition-all duration-500 ${
+                  className={`absolute object-contain p-3 sm:p-4 transition-all duration-500 ${
                     hoveredIndex === index
                       ? 'opacity-100 scale-100'
                       : 'opacity-0 scale-90'

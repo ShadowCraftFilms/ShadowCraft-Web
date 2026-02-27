@@ -27,7 +27,7 @@ export function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative bg-gradient-to-b from-black via-black/95 to-black py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-gradient-to-b from-black via-black/95 to-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
     >
       {/* Dramatic Light Leaks */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-2/3 bg-gradient-radial from-white/10 to-transparent blur-3xl opacity-40" />
@@ -40,21 +40,21 @@ export function Contact() {
           initial={{ opacity: 0, y: 50 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-20"
         >
           <div className="inline-block mb-8 px-6 py-2 bg-white/10 border border-white/30 rounded-lg">
             <p className="text-white text-xs tracking-[0.4em] uppercase font-semibold">
               The Final Frame
             </p>
           </div>
-          <h2 className="text-[clamp(2rem,10vw,7rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tight md:tracking-tighter text-white mb-8">
+          <h2 className="text-[clamp(2rem,9vw,7rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tight md:tracking-tighter text-white mb-6 md:mb-8">
             LET'S CREATE
             <br />
             SOMETHING
             <br />
             <span className="text-transparent stroke-text">LEGENDARY</span>
           </h2>
-          <p className="text-xl md:text-2xl text-white/60 font-light max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg md:text-2xl text-white/60 font-light max-w-2xl mx-auto">
             Every masterpiece begins with a conversation.
           </p>
         </motion.div>
@@ -65,7 +65,7 @@ export function Contact() {
             initial={{ opacity: 0, y: 40 }}
             animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="flex w-full max-w-2xl flex-col justify-center bg-gradient-to-br from-white/5 to-white/0 p-8 md:p-12 rounded-xl border border-white/10 backdrop-blur-sm"
+            className="flex w-full max-w-2xl flex-col justify-center bg-gradient-to-br from-white/5 to-white/0 p-6 sm:p-8 md:p-12 rounded-xl border border-white/10 backdrop-blur-sm"
           >
             <div className="space-y-12">
               {/* Email */}
@@ -78,7 +78,7 @@ export function Contact() {
                     </p>
                     <a
                       href="Nitin@shadowcraftfilms.com"
-                      className="text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
+                      className="text-lg sm:text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
                     >
                       Nitin@shadowcraftfilms.com
                     </a>
@@ -98,13 +98,13 @@ export function Contact() {
                     <div className="space-y-2">
                       <a
                         href="tel:+918800563203"
-                        className="block text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
+                        className="block text-lg sm:text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
                       >
                         +91 88005 63203
                       </a>
                       <a
                         href="tel:+917503399203"
-                        className="block text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
+                        className="block text-lg sm:text-xl md:text-2xl text-white hover:text-white/60 transition-colors duration-300"
                       >
                         +91 75033 99203
                       </a>
@@ -122,7 +122,7 @@ export function Contact() {
                     <p className="text-white/40 text-xs tracking-[0.2em] uppercase mb-2">
                       Studio
                     </p>
-                    <p className="text-xl md:text-2xl text-white">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white">
                       Delhi, NCR
                       <br />
                     </p>
@@ -177,8 +177,8 @@ export function Contact() {
             </div>
 
             {/* Quote */}
-            <div className="mt-16 pt-16 border-t border-white/10">
-              <blockquote className="text-2xl md:text-3xl font-light text-white/80 italic leading-relaxed">
+            <div className="mt-12 md:mt-16 pt-12 md:pt-16 border-t border-white/10">
+              <blockquote className="text-xl sm:text-2xl md:text-3xl font-light text-white/80 italic leading-relaxed">
                 "Great stories deserve great execution."
               </blockquote>
             </div>

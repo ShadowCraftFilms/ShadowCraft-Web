@@ -10,7 +10,7 @@ import { ScrollToTopOnLoad } from './components/ScrollToTopOnLoad';
 
 export default function Home() {
   return (
-    <main className="bg-black pt-20">
+    <main className="bg-black pt-16 md:pt-20">
       <ScrollToTopOnLoad />
       <Navbar />
       <Hero />

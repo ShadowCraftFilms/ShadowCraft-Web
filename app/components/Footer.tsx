@@ -6,14 +6,14 @@ import shadowcraftLogo from '../images/shadowcraftfilms-logo.jpeg';
 
 export function Footer() {
   return (
-    <footer className="relative bg-gradient-to-b from-black via-black/98 to-black border-t border-white/10 py-20 px-6">
+    <footer className="relative bg-gradient-to-b from-black via-black/98 to-black border-t border-white/10 py-16 md:py-20 px-4 sm:px-6">
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
       
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Main Footer Content */}
-        <div className="grid md:grid-cols-4 gap-16 mb-20">
+        <div className="grid md:grid-cols-4 gap-10 md:gap-16 mb-16 md:mb-20">
           {/* Brand */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -25,9 +25,9 @@ export function Footer() {
             <img
               src={shadowcraftLogo.src}
               alt="Shadowcraft Films"
-              className="h-16 md:h-20 object-contain mb-6"
+              className="h-12 sm:h-16 md:h-20 object-contain mb-6"
             />
-            <p className="text-white/70 leading-relaxed max-w-md font-light">
+            <p className="text-white/70 leading-relaxed max-w-md font-light text-sm sm:text-base">
               Crafting cinematic excellence since 2010. Every frame tells a story,
               every story becomes a legacy.
             </p>
@@ -104,21 +104,21 @@ export function Footer() {
         <div className="h-[1px] bg-gradient-to-r from-white/0 via-white/10 to-white/0 mb-12" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-white/50 text-sm font-light">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
+          <p className="text-white/50 text-xs sm:text-sm font-light">
             © {new Date().getFullYear()} Shadowcraft Films. All rights reserved.
           </p>
 
-          <div className="flex gap-10">
+          <div className="flex gap-6 sm:gap-10">
             <a
               href="#"
-              className="text-white/50 hover:text-white text-sm transition-colors duration-300 font-light"
+              className="text-white/50 hover:text-white text-xs sm:text-sm transition-colors duration-300 font-light"
             >
               Privacy Policy
             </a>
             <a
               href="#"
-              className="text-white/50 hover:text-white text-sm transition-colors duration-300 font-light"
+              className="text-white/50 hover:text-white text-xs sm:text-sm transition-colors duration-300 font-light"
             >
               Terms of Service
             </a>
@@ -126,8 +126,8 @@ export function Footer() {
         </div>
 
         {/* Final Statement */}
-        <div className="mt-16 text-center">
-          <p className="text-white/20 text-xs tracking-[0.5em] uppercase font-light">
+        <div className="mt-12 md:mt-16 text-center">
+          <p className="text-white/20 text-[0.6rem] sm:text-xs tracking-[0.4em] sm:tracking-[0.5em] uppercase font-light">
             Cinema is Forever
           </p>
         </div>

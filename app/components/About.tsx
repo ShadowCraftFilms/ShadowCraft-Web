@@ -26,7 +26,7 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-white py-32 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-white py-20 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
     >
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -41,17 +41,17 @@ export function About() {
     transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
     className="space-y-8 max-w-xl"
   >
-    <p className="text-lg text-black/80 leading-[1.9] tracking-tight">
+    <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
       We are the ultimate production house, Shadowcraft Films, and we are officially live. 
       With over 11 years of experience in producing digital content, we specialize in delivering exceptional visual storytelling.
     </p>
 
-    <p className="text-lg text-black/80 leading-[1.9] tracking-tight">
+    <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
       We create content for YouTubers and influencers, build powerful digital presences 
       for brands, and craft narratives through feature films and original series.
     </p>
 
-    <p className="text-lg text-black/60 leading-[1.9] tracking-tight border-black/10">
+    <p className="text-base sm:text-lg text-black/60 leading-[1.9] tracking-tight border-black/10">
       Storytelling is at the heart of everything we do. But what sets us apart is our 
       commitment to transforming everyday content into a cinematic experience — 
       one that is immersive, intentional, and accessible.
@@ -65,7 +65,7 @@ export function About() {
     transition={{ duration: 1, delay: 0.2, ease: [0.6, 0.05, 0.01, 0.9] }}
     className="flex justify-end"
   >
-    <h2 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.05] tracking-tighter text-black text-right">
+    <h2 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.05] tracking-tighter text-black text-left md:text-right">
       ABOUT<br />SHADOWCRAFT
     </h2>
   </motion.div>
@@ -92,12 +92,12 @@ export function About() {
             transition={{ duration: 1, delay: 0.2, ease: [0.6, 0.05, 0.01, 0.9] }}
             className="flex flex-col justify-end"
           >
-            <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-black/90 mb-6">
+            <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-black/90 mb-4 sm:mb-6">
               Every frame is a
               <br />
               <span className="font-bold italic">statement.</span>
             </p>
-            <p className="text-lg text-black/60 leading-relaxed">
+            <p className="text-base sm:text-lg text-black/60 leading-relaxed">
               We believe that cinema is not just about capturing moments—it's about
               creating emotions, building worlds, and leaving legacies. Our approach
               is ruthlessly creative, meticulously crafted, and unapologetically bold.
@@ -172,7 +172,7 @@ export function About() {
                 rotateY: 5,
                 transition: { duration: 0.4, type: "spring", stiffness: 300 }
               }}
-              className="group relative border-2 border-black/20 p-6 hover:bg-gradient-to-br hover:from-gray-900 hover:via-slate-700 hover:to-black hover:border-white transition-all duration-500 rounded-xl bg-gradient-to-br from-white to-gray-50 backdrop-blur-sm shadow-[0_10px_40px_rgb(0,0,0,0.15),0_0_0_1px_rgb(0,0,0,0.05)] hover:shadow-[0_25px_70px_rgb(0,0,0,0.35),0_0_30px_rgb(255,255,255,0.1)] before:absolute before:inset-0 before:bg-gradient-to-tr before:from-transparent before:via-white/5 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500 overflow-hidden before:rounded-xl"
+              className="group relative border-2 border-black/20 p-5 sm:p-6 hover:bg-gradient-to-br hover:from-gray-900 hover:via-slate-700 hover:to-black hover:border-white transition-all duration-500 rounded-xl bg-gradient-to-br from-white to-gray-50 backdrop-blur-sm shadow-[0_10px_40px_rgb(0,0,0,0.15),0_0_0_1px_rgb(0,0,0,0.05)] hover:shadow-[0_25px_70px_rgb(0,0,0,0.35),0_0_30px_rgb(255,255,255,0.1)] before:absolute before:inset-0 before:bg-gradient-to-tr before:from-transparent before:via-white/5 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500 overflow-hidden before:rounded-xl"
               style={{ perspective: '1000px' }}
             >
               {/* Animated shine effect */}
@@ -183,7 +183,7 @@ export function About() {
               
               <div className="relative z-10">
                 <motion.div 
-                  className="text-6xl font-bold text-black/5 group-hover:text-white/10 mb-3 transition-colors duration-500"
+                  className="text-5xl sm:text-6xl font-bold text-black/5 group-hover:text-white/10 mb-3 transition-colors duration-500"
                   initial={{ scale: 1 }}
                   whileHover={{ scale: 1.1, rotate: -5 }}
                   transition={{ duration: 0.3 }}

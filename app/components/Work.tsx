@@ -164,7 +164,7 @@ export function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-black py-40 px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-black py-24 md:py-40 px-4 sm:px-6 overflow-hidden scroll-mt-24"
     >
       {/* Ambient Background Glow */}
       {hoveredIndex !== null && (
@@ -180,34 +180,34 @@ export function Work() {
           initial={{ opacity: 0, y: 60 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
-          className="mb-32"
+          className="mb-16 md:mb-32"
         >
           <p className="text-white/40 uppercase tracking-[0.3em] text-sm mb-6">
             Portfolio
           </p>
-          <h2 className="text-[clamp(3rem,10vw,7rem)] font-bold text-white tracking-tight">
+          <h2 className="text-[clamp(2.4rem,10vw,7rem)] font-bold text-white tracking-tight">
             OUR WORK
           </h2>
-          <p className="text-white/60 text-xl mt-6 max-w-2xl">
+          <p className="text-white/60 text-base sm:text-lg md:text-xl mt-4 sm:mt-6 max-w-2xl">
             Stories engineered for emotion. Built for the big screen.
           </p>
         </motion.div>
 
         {/* SECTIONS */}
         {projectSections.map((sectionData) => (
-          <div key={sectionData.section} className="mb-32">
+          <div key={sectionData.section} className="mb-20 md:mb-32">
             {/* SECTION HEADING */}
             <motion.h3
               initial={{ opacity: 0, x: -50 }}
               animate={isVisible ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
-              className="text-3xl md:text-4xl font-semibold text-white mb-12 tracking-tight"
+              className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-8 sm:mb-12 tracking-tight"
             >
               {sectionData.section}
             </motion.h3>
 
             {/* GRID */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-20 [perspective:2000px] mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-20 [perspective:2000px] mb-8">
               {sectionData.projects.map((project, index) => {
                 const isHovered = hoveredIndex === globalProjectIndex;
                 const isDimmed =
@@ -245,8 +245,8 @@ export function Work() {
                   >
 
                     {/* LETTERBOX BARS */}
-                    <div className={`absolute top-0 left-0 w-full bg-black transition-all duration-700 ${isHovered ? 'h-8' : 'h-0'}`} />
-                    <div className={`absolute bottom-0 left-0 w-full bg-black transition-all duration-700 ${isHovered ? 'h-8' : 'h-0'}`} />
+                    <div className={`absolute top-0 left-0 w-full bg-black transition-all duration-700 ${isHovered ? 'h-6 sm:h-8' : 'h-0'}`} />
+                    <div className={`absolute bottom-0 left-0 w-full bg-black transition-all duration-700 ${isHovered ? 'h-6 sm:h-8' : 'h-0'}`} />
 
                     {/* IMAGE */}
                     <div className="absolute inset-0">

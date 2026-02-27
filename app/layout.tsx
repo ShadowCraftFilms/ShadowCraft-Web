@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: "We don't shoot videos, we create cinema. Shadowcraft Films is an award-winning film production studio specializing in cinematic black and white cinematography.",
   keywords: ["cinematic", "film production", "black and white", "cinematography", "video production", "award winning studio", "film studio"],
   authors: [{ name: "Shadowcraft Films" }],
+  icons: {
+    icon: [{ url: "/favicon-32.jpeg", type: "image/jpeg", sizes: "32x32" }],
+  },
   openGraph: {
     title: "Shadowcraft Films | Award Winning Film Studio",
     description: "We don't shoot videos, we create cinema. Shadowcraft Films is an award-winning film production studio.",

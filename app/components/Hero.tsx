@@ -33,7 +33,7 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative h-screen w-full overflow-hidden bg-black scroll-mt-24"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-black scroll-mt-24"
     >
       {/* Film Grain Overlay */}
       <div className="absolute inset-0 z-10 opacity-40 mix-blend-overlay pointer-events-none">
@@ -60,7 +60,7 @@ export function Hero() {
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
 
       {/* Hero Content */}
-      <div className="relative z-30 h-full flex items-center justify-center px-6">
+      <div className="relative z-30 h-full flex items-center justify-center px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center">
           {/* Glitch Text Effect */}
           <motion.div
@@ -84,7 +84,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
-            className="text-lg md:text-xl lg:text-2xl text-gray-300 font-light tracking-[0.3em] uppercase mb-12"
+            className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-10 md:mb-12"
           >
             Film · Art · Legacy
           </motion.p>
@@ -98,7 +98,7 @@ export function Hero() {
             }
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <button className="group relative px-12 py-4 border-2 border-white text-white uppercase tracking-[0.2em] text-sm overflow-hidden transition-all duration-500 hover:text-black hover:border-white rounded-lg shadow-lg shadow-white/20 hover:shadow-2xl hover:shadow-white/40 hover:scale-105">
+            <button className="group relative w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 border-2 border-white text-white uppercase tracking-[0.2em] text-xs sm:text-sm overflow-hidden transition-all duration-500 hover:text-black hover:border-white rounded-lg shadow-lg shadow-white/20 hover:shadow-2xl hover:shadow-white/40 hover:scale-105">
               <a href="#work"><span className="relative z-10 flex items-center justify-center gap-2">Explore Our Work</span></a>
               <div className="absolute inset-0 bg-gradient-to-r from-white via-white to-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </button>
@@ -121,7 +121,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 1, delay: 1.2 }}
-            className="absolute bottom-12 left-1/2 -translate-x-1/2"
+            className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2"
           >
             <div className="w-[1px] h-20 bg-gradient-to-b from-white to-transparent animate-pulse" />
           </motion.div>

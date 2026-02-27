@@ -14,6 +14,7 @@ const navLinks = [
 export function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -62,12 +63,40 @@ export function Navbar() {
                 className="h-10 md:h-12 object-contain"
               />
             </a>
+            <button
+              type="button"
+              aria-label="Toggle navigation"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              className="md:hidden text-white/80 hover:text-white transition-colors"
+            >
+              <span className="block h-[2px] w-6 bg-current mb-1" />
+              <span className="block h-[2px] w-6 bg-current mb-1" />
+              <span className="block h-[2px] w-6 bg-current" />
+            </button>
             <div className="hidden md:flex items-center gap-12 lg:gap-16">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   className="text-white/70 hover:text-white transition-colors duration-300 text-xs uppercase tracking-[0.3em]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div
+            className={`md:hidden overflow-hidden transition-all duration-300 ${
+              isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+            }`}
+          >
+            <div className="py-4 flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-white/80 hover:text-white transition-colors duration-300 text-xs uppercase tracking-[0.25em]"
                 >
                   {link.label}
                 </a>
