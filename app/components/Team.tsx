@@ -92,6 +92,9 @@ export function Team() {
                   My focus is to find and create beauty in everyday.
                 </span>
               </p>
+              <p className="mt-6 text-white/60 text-sm tracking-[0.3em] uppercase">
+                - Nitin Goyal
+              </p>
             </div>
           </div>
         </motion.div>

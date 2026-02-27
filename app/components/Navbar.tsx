@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import shadowcraftLogo from '../images/shadowcraftfilms-logo.jpeg';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -45,7 +46,7 @@ export function Navbar() {
       }`}
     >
       <div className="bg-black/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="w-full px-6">
           <div
             className={`flex items-center justify-between py-4 border-b transition-colors duration-300 ${
               hasScrolled ? 'border-white/10' : 'border-transparent'
@@ -53,11 +54,15 @@ export function Navbar() {
           >
             <a
               href="#home"
-              className="text-white font-bold tracking-[0.3em] uppercase text-sm md:text-base"
+              className="flex items-center"
             >
-              Shadowcraft Films
+              <img
+                src={shadowcraftLogo.src}
+                alt="Shadowcraft Films"
+                className="h-10 md:h-12 object-contain"
+              />
             </a>
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-12 lg:gap-16">
               {navLinks.map((link) => (
                 <a
                   key={link.href}

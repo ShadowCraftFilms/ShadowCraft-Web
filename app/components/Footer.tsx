@@ -2,6 +2,7 @@
 
 import { Instagram, Linkedin, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import shadowcraftLogo from '../images/shadowcraftfilms-logo.jpeg';
 
 export function Footer() {
   return (
@@ -21,9 +22,11 @@ export function Footer() {
             viewport={{ once: false }}
             className="md:col-span-2"
           >
-            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tighter leading-tight">
-              SHADOWCRAFT<br/>FILMS
-            </h3>
+            <img
+              src={shadowcraftLogo.src}
+              alt="Shadowcraft Films"
+              className="h-16 md:h-20 object-contain mb-6"
+            />
             <p className="text-white/70 leading-relaxed max-w-md font-light">
               Crafting cinematic excellence since 2010. Every frame tells a story,
               every story becomes a legacy.

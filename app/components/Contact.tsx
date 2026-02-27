@@ -123,9 +123,8 @@ export function Contact() {
                       Studio
                     </p>
                     <p className="text-xl md:text-2xl text-white">
-                      Los Angeles, CA
+                      Delhi, NCR
                       <br />
-                      <span className="text-lg text-white/60">90028</span>
                     </p>
                   </div>
                 </div>
