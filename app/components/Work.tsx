@@ -26,12 +26,36 @@ export function Work() {
       return;
     }
 
+    const updateVisibilityFromRect = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.85 && rect.bottom > 0;
+      setIsVisible(inView);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => setIsVisible(entry.isIntersecting),
       { threshold: 0.1 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
+    updateVisibilityFromRect();
+    window.addEventListener('scroll', updateVisibilityFromRect, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateVisibilityFromRect);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#work') {
+        setIsVisible(true);
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   const projectSections = [
