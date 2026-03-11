@@ -14,8 +14,8 @@ export default function Home() {
       <ScrollToTopOnLoad />
       <Navbar />
       <Hero />
-      <About />
       <Work />
+      <About />
       <Brands />
       <Team />
       <Contact />
