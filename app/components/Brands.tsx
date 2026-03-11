@@ -24,7 +24,6 @@ import { useEffect, useRef, useState } from 'react';
 export function Brands() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
@@ -82,91 +81,67 @@ export function Brands() {
     >
       <div className="max-w-7xl mx-auto">
 
-        {/* Header */}
+        {/* Header - YouTube Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
-          className="text-center mb-12 md:mb-20"
+          className="text-center mb-12 md:mb-16 flex flex-col items-center"
         >
-          <h2 className="text-[clamp(2rem,9vw,6rem)] font-bold tracking-tighter text-black">
-            TRUSTED BY
+          <div className="inline-flex items-center gap-3 mb-6 px-4 py-2 bg-red-600/10 rounded-full border border-red-600/20 backdrop-blur-sm">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-red-600 drop-shadow-sm">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span className="text-sm font-semibold tracking-widest uppercase text-black">Featured Channel</span>
+          </div>
+
+          <h2 className="text-[clamp(2.5rem,7vw,5.5rem)] font-bold tracking-tighter text-black mb-4 leading-[1.05]">
+            TODO ORIGINALS
             <br />
-            THE BEST
+            <span className="text-black/50 font-light text-[clamp(1.8rem,5vw,3.5rem)]">ON YOUTUBE</span>
           </h2>
+
+          <p className="text-base sm:text-lg md:text-xl text-black/70 max-w-2xl mx-auto mb-10 font-light px-4">
+            Dive into our exclusive collection of original short films, web series, and acclaimed cinematic concepts crafted by our visionary team.
+          </p>
+
+          <a 
+            href="https://www.youtube.com/@todooriginalss" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 bg-[#FF0000] text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-bold uppercase tracking-widest hover:bg-black transition-all duration-500 shadow-[0_10px_30px_rgba(255,0,0,0.3)] hover:shadow-[0_10px_40px_rgba(0,0,0,0.4)] hover:-translate-y-1"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 group-hover:scale-110 transition-transform duration-500">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            Subscribe Now
+          </a>
         </motion.div>
 
-        {/* Brand Grid */}
-        <div
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8"
-          style={{ perspective: '1000px' }}
-        >
-          {brands.map((brand, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isVisible ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              onPointerEnter={(e) => {
-                if (e.pointerType === 'mouse') {
-                  setHoveredIndex(index);
-                }
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType === 'mouse') {
-                  setHoveredIndex(null);
-                }
-              }}
-              className="relative touch-no-hover aspect-video flex items-center justify-center bg-black border-2 border-black rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.2)] hover:shadow-[0_25px_70px_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer overflow-hidden hover:scale-105 hover:-translate-y-2"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              {/* Background Slide Effect */}
+        {/* Marquee Container */}
+        <div className="w-full overflow-hidden relative mt-12 py-8 bg-black rounded-xl shadow-2xl">
+          <motion.div
+            className="flex flex-nowrap items-center w-max"
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{ ease: 'linear', duration: 40, repeat: Infinity }}
+          >
+            {[...brands, ...brands].map((brand, index) => (
               <div
-                className={`absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-black transform origin-bottom transition-transform duration-500 ${
-                  hoveredIndex === index ? 'scale-y-100' : 'scale-y-0'
-                }`}
-              />
-
-              {/* Content Container */}
-              <div className="relative z-10 flex h-full w-full items-center justify-center">
-                {/* Brand Name - Visible by default, hidden on hover */}
-                <p
-                  className={`absolute text-lg sm:text-xl md:text-2xl font-bold tracking-tighter transition-all duration-500 ${
-                    hoveredIndex === index
-                      ? 'text-white opacity-0 scale-95'
-                      : 'text-white opacity-100 scale-100'
-                  }`}
-                >
-                  {brand.name}
-                </p>
-
-                {/* Brand Logo - Hidden by default, visible on hover */}
-                <Image
-                  src={brand.logo}
-                  alt={brand.name}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  className={`absolute object-contain p-3 sm:p-4 transition-all duration-500 ${
-                    hoveredIndex === index
-                      ? 'opacity-100 scale-100'
-                      : 'opacity-0 scale-90'
-                  }`}
-                />
+                key={index}
+                className="relative flex-shrink-0 w-32 sm:w-40 md:w-48 mx-6 sm:mx-10 md:mx-14 flex items-center justify-center opacity-100 transition-all duration-500"
+              >
+                <div className="relative w-full aspect-[3/2]">
+                  <Image
+                    src={brand.logo}
+                    alt={brand.name}
+                    fill
+                    sizes="(max-width: 768px) 128px, (max-width: 1024px) 160px, 192px"
+                    className="object-contain"
+                  />
+                </div>
               </div>
-
-              {/* Corner Accents */}
-              <div
-                className={`absolute top-2 left-2 w-4 h-4 border-l border-t transition-colors duration-500 ${
-                  hoveredIndex === index ? 'border-white' : 'border-white/20'
-                }`}
-              />
-              <div
-                className={`absolute bottom-2 right-2 w-4 h-4 border-r border-b transition-colors duration-500 ${
-                  hoveredIndex === index ? 'border-white' : 'border-white/20'
-                }`}
-              />
-            </motion.div>
-          ))}
+            ))}
+          </motion.div>
         </div>
 
         {/* Bottom Statement */}
