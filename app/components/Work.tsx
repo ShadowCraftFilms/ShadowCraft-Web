@@ -1,75 +1,16 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import workfromhillsImage from '../images/web-shows/Workfromhills-Cover.png';
 import ninetelevenImage from '../images/web-shows/911GauravArora-cover.png';
 import boyshostelImage from '../images/web-shows/Boyshostel-cover.png';
-
-const InstagramEmbed = ({
-  embedUrl,
-}: {
-  embedUrl: string;
-}) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const embedRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          if (embedRef.current) observer.unobserve(embedRef.current);
-        }
-      },
-      { rootMargin: '200px' } 
-    );
-
-    if (embedRef.current) observer.observe(embedRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={embedRef}
-      className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-zinc-900"
-      style={{ minHeight: '580px' }}
-    >
-      {/* Skeleton / Placeholder */}
-      {(!isLoaded || !shouldLoad) && (
-        <div className="absolute inset-0 flex items-center justify-center bg-zinc-900 rounded-2xl z-10">
-          <div className="flex flex-col items-center gap-4">
-            <div className="w-10 h-10 border-2 border-white/10 border-t-white/60 rounded-full animate-spin" />
-            <p className="text-white/40 text-[10px] tracking-[0.2em] uppercase">
-              Loading Reel
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Lazy Loaded Iframe */}
-      {shouldLoad && (
-        <iframe
-          src={embedUrl}
-          className={`absolute inset-0 w-full h-full border-none transition-opacity duration-700 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          scrolling="no"
-          allow="encrypted-media"
-          loading="lazy"
-          onLoad={() => setIsLoaded(true)}
-        />
-      )}
-    </div>
-  );
-};
 
 export function Work() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<string>('Web Shows');
 
-  const categories = ['Web Shows', 'Music Videos', 'Verticals', 'ADS'];
+  const categories = ['Web Shows', 'Music Videos', 'Fiction', 'Verticals', 'ADS'];
 
   const projectsData: Record<string, any[]> = {
     'Web Shows': [
@@ -86,7 +27,7 @@ export function Work() {
         category: 'To Do originals',
         description: '',
         link: 'https://youtube.com/playlist?list=PL85Emobn7q2ymwEAsGaQO7wdPTfQkoF_o&si=bdeDrQbYWNI7CK6T',
-        image: '',
+        image: '/images/WebShows/dhruvTara.png',
         aspectRatio: 'aspect-video',
       },
       {
@@ -124,8 +65,15 @@ export function Work() {
       { title: 'Aditya Rikhari – Teri Yaad', category: 'Music', link: 'https://youtu.be/R-sh3kfdHQ4', image: 'https://i.ytimg.com/vi/R-sh3kfdHQ4/hqdefault.jpg', aspectRatio: 'aspect-video' },
       { title: 'Twin Strings Lounge – Sufiyana Sham', category: 'Music', link: 'https://youtu.be/VlyLyBqNvVE', image: 'https://i.ytimg.com/vi/VlyLyBqNvVE/hqdefault.jpg', aspectRatio: 'aspect-video' },
     ],
+    'Fiction': [
+      { title: 'Checkmate', category: 'Harsh beniwal', link: 'https://youtu.be/NlwVW-_LPBs?si=uE39L9NvrvkuIMPG', image: 'https://i.ytimg.com/vi/NlwVW-_LPBs/maxresdefault.jpg', aspectRatio: 'aspect-video' },
+      { title: 'Outlast short film', category: 'Badge 99', link: 'https://youtu.be/mNskHRBjvHw?si=z2B1ZMKssUVyc38d', image: 'https://i.ytimg.com/vi/mNskHRBjvHw/maxresdefault.jpg', aspectRatio: 'aspect-video' },
+      { title: 'Mera junior', category: 'Amit bhadana', link: 'https://youtu.be/YTRC7Ym7z1w?si=a2fh8C780F2tVa9D', image: 'https://i.ytimg.com/vi/YTRC7Ym7z1w/maxresdefault.jpg', aspectRatio: 'aspect-video' },
+    ],
     'Verticals': [
-      { title: 'Instagram Reel', category: 'Instagram', link: 'https://www.instagram.com/reel/DG28xv1S7NS', image: '', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Kashish Mahajan', category: 'Instagram', link: 'https://www.instagram.com/reel/C6EGC7JJr2A', image: '', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Harsh Beniwal', category: 'Instagram', link: 'https://www.instagram.com/reel/CuPQ7pCrPAW', image: '', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Amit Bhadouria', category: 'Instagram', link: 'https://www.instagram.com/reel/DG28xv1S7NS', image: '/images/Verticals/AmitBhadouria_1.png', aspectRatio: 'aspect-[9/16]' },
       { title: 'Instagram Reel', category: 'Instagram', link: 'https://www.instagram.com/reel/DFIWDi3N_Cy', image: '', aspectRatio: 'aspect-[9/16]' },
       { title: 'Instagram Reel', category: 'Instagram', link: 'https://www.instagram.com/reel/DPqHZ7TDDMt', image: '', aspectRatio: 'aspect-[9/16]' },
       { title: 'Instagram Reel', category: 'Instagram', link: 'https://www.instagram.com/reel/DA2oXmsygUX', image: '', aspectRatio: 'aspect-[9/16]' },
@@ -179,8 +127,8 @@ export function Work() {
               key={category}
               onClick={() => setActiveCategory(category)}
               className={`px-6 py-2 text-sm md:text-base tracking-[0.2em] uppercase transition-all duration-300 border ${activeCategory === category
-                  ? 'border-white text-white font-bold'
-                  : 'border-transparent text-white/50 hover:text-white'
+                ? 'border-white text-white font-bold'
+                : 'border-transparent text-white/50 hover:text-white'
                 }`}
             >
               {category}
@@ -192,21 +140,11 @@ export function Work() {
         <div
           key={activeCategory}
           className={`grid grid-cols-1 ${activeCategory === 'Verticals'
-              ? 'sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8'
-              : 'sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16'
+            ? 'sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8'
+            : 'sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16'
             } mb-8`}
         >
           {projectsData[activeCategory].map((project, index) => {
-            if (activeCategory === 'Verticals' || (activeCategory === 'ADS' && project.aspectRatio === 'aspect-[9/16]')) {
-              const embedUrl = `${project.link.split('?')[0].replace(/\/$/, '')}/embed`;
-              return (
-                <InstagramEmbed
-                  key={`${activeCategory}-${index}`}
-                  embedUrl={embedUrl}
-                />
-              );
-            }
-
             return (
               <a
                 key={`${activeCategory}-${index}`}
