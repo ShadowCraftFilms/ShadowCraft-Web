@@ -77,7 +77,6 @@ export function Work() {
       { title: 'Aman Bhadouria', category: 'Instagram', link: 'https://www.instagram.com/reel/DFIWDi3N_Cy', image: '/images/Verticals/AmanBhadouriaa_1_Portronics.png', aspectRatio: 'aspect-[9/16]' },
       { title: 'Ashish Chanchlani', category: 'Instagram', link: 'https://www.instagram.com/reel/DPqHZ7TDDMt', image: '/images/Verticals/AshishChanchlani_1.png', aspectRatio: 'aspect-[9/16]' },
       { title: 'Ashish Chanchlani', category: 'Instagram', link: 'https://www.instagram.com/reel/DA2oXmsygUX', image: '/images/Verticals/AshishChanchlani_2.png', aspectRatio: 'aspect-[9/16]' },
-      // { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DP0k84ADEVH', image: '', aspectRatio: 'aspect-[9/16]' },
       { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPglz4ujHD1', image: '/images/Verticals/Havells_1.png', aspectRatio: 'aspect-[9/16]' },
       { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPV_2gEjA5l', image: '/images/Verticals/Havells_2.png', aspectRatio: 'aspect-[9/16]' },
       { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPVdTTXjMFI', image: '/images/Verticals/Havells_3.png', aspectRatio: 'aspect-[9/16]' },

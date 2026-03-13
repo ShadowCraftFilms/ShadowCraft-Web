@@ -23,12 +23,12 @@ export function Footer() {
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
-      
+
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Main Footer Content */}
         <div className="grid md:grid-cols-4 gap-10 md:gap-16 mb-16 md:mb-20">
           {/* Brand */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -41,7 +41,7 @@ export function Footer() {
               className="h-12 sm:h-16 md:h-20 object-contain mb-6"
             />
             <p className="text-white/70 leading-relaxed max-w-md font-light text-sm sm:text-base">
-              Crafting cinematic excellence since 2010. Every frame tells a story,
+              Crafting cinematic excellence since 2014. Every frame tells a story,
               every story becomes a legacy.
             </p>
           </motion.div>

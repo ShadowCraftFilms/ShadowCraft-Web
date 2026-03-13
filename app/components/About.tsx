@@ -82,7 +82,7 @@ export function About() {
     className="order-1 md:order-2 flex justify-start md:justify-end"
   >
     <h2 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.05] tracking-tighter text-black text-left md:text-right">
-      ABOUT<br />SHADOWCRAFT
+      ABOUT<br />SHADOWCRAFT<br />FILMS
     </h2>
   </motion.div>
 
