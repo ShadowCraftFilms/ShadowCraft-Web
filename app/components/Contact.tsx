@@ -50,7 +50,7 @@ export function Contact() {
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
         {/* Final Frame Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}

@@ -74,10 +74,20 @@ export function Brands() {
     <section
       id="trusted"
       ref={sectionRef}
-      className="relative bg-cover bg-center bg-no-repeat py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
-      style={{ backgroundImage: `url(${trustedByBackground.src})` }}
+      className="relative bg-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Background Image — optimized via Next.js Image instead of raw 3MB PNG in CSS */}
+      <Image
+        src={trustedByBackground}
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-center"
+        loading="lazy"
+        quality={75}
+        placeholder="blur"
+      />
+      <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
 
         {/* Header - YouTube Showcase */}
         <motion.div
@@ -117,7 +127,7 @@ export function Brands() {
         </motion.div>
 
         {/* Marquee Container */}
-        <div className="w-full overflow-hidden relative mt-12 py-8 bg-black rounded-xl shadow-2xl">
+        <div className="w-[100vw] overflow-hidden relative mt-12 py-8 bg-black shadow-2xl left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           <motion.div
             className="flex flex-nowrap items-center w-max"
             animate={{ x: ['0%', '-50%'] }}

@@ -59,7 +59,7 @@ export function Team() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="w-full max-w-none mx-auto relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}

@@ -1,5 +1,7 @@
 'use client';
 
+import { motion } from 'motion/react';
+
 export function Hero() {
   return (
     <section
@@ -20,8 +22,10 @@ export function Hero() {
           loop
           muted
           playsInline
+          preload="metadata"
+          poster="https://res.cloudinary.com/dhlwv9p64/video/upload/so_0,w_1280,q_auto,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.jpg"
         >
-          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/v1773255073/Shadow_Craft_Films_2_jzhm7x.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/q_auto,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -31,13 +35,41 @@ export function Hero() {
 
       {/* Hero Content */}
       <div className="relative z-30 min-h-[100svh] flex items-center justify-center px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto text-center flex flex-col items-center">
-          
+        <div className="w-full max-w-none mx-auto text-center flex flex-col items-center px-4 sm:px-8 md:px-12 lg:px-24">
+
           <div className="relative">
-            <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-[0.05em] text-white mb-6 uppercase drop-shadow-lg">
-              SHADOWCRAFT
-              <br />
-              <span className="text-transparent stroke-text drop-shadow-md">FILMS</span>
+            <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-[0.05em] text-white mb-6 uppercase drop-shadow-lg flex flex-col items-center">
+              <div className="flex items-center justify-center">
+                <span>S</span>
+                <motion.span
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 'auto', opacity: 1 }}
+                  transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
+                  className="inline-block overflow-hidden whitespace-nowrap"
+                >
+                  HADOW
+                </motion.span>
+                <span className="ml-[0.05em]">C</span>
+                <motion.span
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 'auto', opacity: 1 }}
+                  transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
+                  className="inline-block overflow-hidden whitespace-nowrap"
+                >
+                  RAFT
+                </motion.span>
+              </div>
+              <div className="flex items-center justify-center">
+                <span className="text-transparent stroke-text drop-shadow-md">F</span>
+                <motion.span
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 'auto', opacity: 1 }}
+                  transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
+                  className="inline-block overflow-hidden whitespace-nowrap text-transparent stroke-text drop-shadow-md"
+                >
+                  ILMS
+                </motion.span>
+              </div>
             </h1>
           </div>
 

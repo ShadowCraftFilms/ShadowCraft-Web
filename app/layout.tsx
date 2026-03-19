@@ -1,29 +1,23 @@
 import React from "react";
 import type { Metadata } from "next";
 import "./globals.css";
+import { BackgroundAudio } from "./components/BackgroundAudio";
 
 export const metadata: Metadata = {
-  title: "Shadowcraft Films | Award Winning Film Studio",
-  description: "We don't shoot videos, we create cinema. Shadowcraft Films is an award-winning film production studio specializing in cinematic black and white cinematography.",
-  keywords: ["cinematic", "film production", "black and white", "cinematography", "video production", "award winning studio", "film studio"],
+  title: "Shadowcraft Films | Leading Production House",
+  description: "Shadowcraft Films is a premier production house specializing in high-quality digital content, films, commercials, and brand storytelling.",
+  keywords: "production house, film production, Shadowcraft Films, commercial videos, digital content creation",
   authors: [{ name: "Shadowcraft Films" }],
   icons: {
-    icon: [{ url: "/favicon-32.jpeg", type: "image/jpeg", sizes: "32x32" }],
+    icon: '/favicon-32.jpeg',
   },
   openGraph: {
-    title: "Shadowcraft Films | Award Winning Film Studio",
-    description: "We don't shoot videos, we create cinema. Shadowcraft Films is an award-winning film production studio.",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
     title: "Shadowcraft Films",
-    description: "We don't shoot videos, we create cinema.",
-  },
-  robots: {
-    index: true,
-    follow: true,
+    description: "Leading production house for exceptional visual storytelling.",
+    url: "https://shadowcraftfilms.com",
+    siteName: "Shadowcraft Films",
+    locale: "en_US",
+    type: "website",
   },
 };
 
@@ -35,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <BackgroundAudio />
         {children}
       </body>
     </html>

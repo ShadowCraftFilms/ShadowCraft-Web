@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useState, useRef } from 'react';
 import workfromhillsImage from '../images/web-shows/Workfromhills-Cover.png';
@@ -19,7 +20,8 @@ export function Work() {
         category: 'zee5 / Hasley India',
         description: 'Series of 6 Ep.',
         link: 'https://youtube.com/playlist?list=PLl_PbZnO2JTcFWNE5RqogLngPDUmF3ZTH&si=kuz7d4HausKuxZXB',
-        image: workfromhillsImage.src,
+        image: workfromhillsImage,
+        isStatic: true,
         aspectRatio: 'aspect-video',
       },
       {
@@ -35,7 +37,8 @@ export function Work() {
         category: 'Gaurav Arora',
         description: 'Series of 5 Ep.',
         link: 'https://youtube.com/playlist?list=PLLvDfpMhGw420ax8Z432vHtiI2fEW191O&si=SmY5_AjO5DCTuNFr',
-        image: ninetelevenImage.src,
+        image: ninetelevenImage,
+        isStatic: true,
         aspectRatio: 'aspect-video',
       },
       {
@@ -43,7 +46,8 @@ export function Work() {
         category: 'Hasley india',
         description: 'Series of 6 Ep.',
         link: 'https://youtube.com/playlist?list=PLl_PbZnO2JTcFQS_Q8S7rkZpAbLInrzKd&si=munpAgwvQuYR9MpF',
-        image: boyshostelImage.src,
+        image: boyshostelImage,
+        isStatic: true,
         aspectRatio: 'aspect-video',
       },
       {
@@ -102,7 +106,7 @@ export function Work() {
       ref={sectionRef}
       className="relative bg-black py-24 md:py-40 px-4 sm:px-6 overflow-hidden scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full max-w-none mx-auto">
 
         {/* HEADER */}
         <div
@@ -144,6 +148,10 @@ export function Work() {
             } mb-8`}
         >
           {projectsData[activeCategory].map((project, index) => {
+            const isExternal = typeof project.image === 'string' && project.image.startsWith('http');
+            const isPublic = typeof project.image === 'string' && project.image.startsWith('/');
+            const imgSrc = project.isStatic ? project.image : project.image;
+
             return (
               <a
                 key={`${activeCategory}-${index}`}
@@ -155,11 +163,25 @@ export function Work() {
                 {/* IMAGE OR FALLBACK */}
                 <div className="absolute inset-0 bg-zinc-900 overflow-hidden">
                   {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    isExternal ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes={activeCategory === 'Verticals' ? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <Image
+                        src={imgSrc}
+                        alt={project.title}
+                        fill
+                        sizes={activeCategory === 'Verticals' ? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    )
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-zinc-800 to-black transition-transform duration-700 group-hover:scale-105" />
                   )}
