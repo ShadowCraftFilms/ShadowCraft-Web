@@ -22,10 +22,10 @@ export function Hero() {
           loop
           muted
           playsInline
-          preload="metadata"
-          poster="https://res.cloudinary.com/dhlwv9p64/video/upload/so_0,w_1280,q_auto,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.jpg"
+          preload="auto"
+          poster="https://res.cloudinary.com/dhlwv9p64/video/upload/so_0,w_1280,q_auto:eco,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.jpg"
         >
-          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/q_auto,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/q_auto:eco,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -45,6 +45,7 @@ export function Hero() {
                   initial={{ width: 0, opacity: 0 }}
                   animate={{ width: 'auto', opacity: 1 }}
                   transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
+                  style={{ willChange: "width, opacity" }}
                   className="inline-block overflow-hidden whitespace-nowrap"
                 >
                   HADOW
@@ -54,6 +55,7 @@ export function Hero() {
                   initial={{ width: 0, opacity: 0 }}
                   animate={{ width: 'auto', opacity: 1 }}
                   transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
+                  style={{ willChange: "width, opacity" }}
                   className="inline-block overflow-hidden whitespace-nowrap"
                 >
                   RAFT
@@ -65,6 +67,7 @@ export function Hero() {
                   initial={{ width: 0, opacity: 0 }}
                   animate={{ width: 'auto', opacity: 1 }}
                   transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
+                  style={{ willChange: "width, opacity" }}
                   className="inline-block overflow-hidden whitespace-nowrap text-transparent stroke-text drop-shadow-md"
                 >
                   ILMS

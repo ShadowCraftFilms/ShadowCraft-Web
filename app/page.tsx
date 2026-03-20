@@ -4,10 +4,9 @@ import { Navbar } from './components/Navbar';
 import { ScrollToTopOnLoad } from './components/ScrollToTopOnLoad';
 import dynamic from 'next/dynamic';
 
+import { Work } from './components/Work';
+
 // Lazy load below-fold components — only downloaded when needed
-const Work = dynamic(() => import('./components/Work').then(mod => ({ default: mod.Work })), {
-  loading: () => <div className="min-h-screen bg-black" />,
-});
 const About = dynamic(() => import('./components/About').then(mod => ({ default: mod.About })), {
   loading: () => <div className="min-h-[50vh] bg-white" />,
 });
