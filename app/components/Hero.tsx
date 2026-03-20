@@ -91,10 +91,10 @@ export function Hero() {
           </div>
 
           {/* Scroll Indicator */}
-          <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+          {/* <div className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
             <span className="text-white/60 text-[10px] uppercase tracking-[0.3em]">Scroll to Immerse</span>
             <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent" />
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { div } from 'motion/react-client';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ScrollToTopOnLoad } from './components/ScrollToTopOnLoad';
@@ -25,16 +26,20 @@ const Footer = dynamic(() => import('./components/Footer').then(mod => ({ defaul
 
 export default function Home() {
   return (
-    <main className="bg-black pt-20 md:pt-20 overflow-x-hidden">
-      <ScrollToTopOnLoad />
-      <Navbar />
-      <Hero />
-      <Work />
-      <About />
-      <Brands />
-      <Team />
-      <Contact />
-      <Footer />
-    </main>
+    // This div clips horizontal overflow without affecting vertical scroll
+    // Never use overflow-x-hidden on body/html — it breaks position:sticky
+    <div style={{ overflowX: 'clip' }}>
+      <main className="bg-black pt-20 md:pt-20">
+        <ScrollToTopOnLoad />
+        <Navbar />
+        <Hero />
+        <Work />
+        <About />
+        <Brands />
+        <Team />
+        <Contact />
+        <Footer />
+      </main>
+    </div>
   );
 }
