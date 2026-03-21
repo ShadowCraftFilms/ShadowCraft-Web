@@ -15,6 +15,7 @@ export function Showreel() {
       window.matchMedia('(max-width: 768px)').matches ||
       navigator.maxTouchPoints > 0 ||
       'ontouchstart' in window;
+
     setIsTouch(touchDevice);
 
     const observer = new IntersectionObserver(
@@ -25,15 +26,17 @@ export function Showreel() {
           setIsVisible(false);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.2 } // slightly higher → avoids flicker
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    if (sectionRef.current) observer.observe(sectionRef.current);
 
     return () => observer.disconnect();
   }, []);
+
+  // 🔥 Optimized Cloudinary URL
+  const videoBase =
+    "https://res.cloudinary.com/dhlwv9p64/video/upload/f_auto,q_auto:low,w_960/v1773255073/Shadow_Craft_Films_2_jzhm7x";
 
   return (
     <section
@@ -42,9 +45,9 @@ export function Showreel() {
     >
       <div className="w-full mx-auto px-0 sm:px-4">
         <motion.div
-          initial={isTouch ? false : { opacity: 0, y: 50 }}
+          initial={isTouch ? false : { opacity: 0, y: 40 }}
           animate={isVisible || isTouch ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
+          transition={{ duration: 0.8, ease: [0.6, 0.05, 0.01, 0.9] }}
           className="relative w-full sm:rounded-2xl md:rounded-[40px] overflow-hidden bg-black"
           style={{ aspectRatio: '16/9' }}
         >
@@ -54,9 +57,15 @@ export function Showreel() {
             loop
             muted
             playsInline
-            preload="auto"
+            preload="none" // 🔥 IMPORTANT (was auto before)
+            poster="/fallback.webp" // 🔥 add a lightweight image
           >
-            <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/v1773255073/Shadow_Craft_Films_2_jzhm7x.mp4" type="video/mp4" />
+            {/* WebM (faster, smaller) */}
+            <source src={`${videoBase}.webm`} type="video/webm" />
+
+            {/* MP4 fallback */}
+            <source src={`${videoBase}.mp4`} type="video/mp4" />
+
             Your browser does not support the video tag.
           </video>
         </motion.div>
