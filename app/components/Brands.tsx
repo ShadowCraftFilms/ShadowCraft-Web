@@ -1,22 +1,21 @@
 'use client';
 
 import Image from 'next/image';
-import aqualensLogo from '../images/brand-logos/aqualens-logo.png';
-import ceatLogo from '../images/brand-logos/ceat-logo.png';
-import disneyLogo from '../images/brand-logos/disney-logo.png';
-import fnpLogo from '../images/brand-logos/fnp-logo.png';
-import jkTyreLogo from '../images/brand-logos/jkTyre-logo.png';
-import minitvLogo from '../images/brand-logos/minitv-logo.png';
-import netflixLogo from '../images/brand-logos/netflix-logo.png';
-import qaaduLogo from '../images/brand-logos/qaadu-logo.png';
-import samsungLogo from '../images/brand-logos/samsung-logo.png';
-import sonymusicLogo from '../images/brand-logos/sonymusic-logo.png';
-import springtekLogo from '../images/brand-logos/springtek-logo.png';
-import tseriesLogo from '../images/brand-logos/tseries-logo.png';
-import twinstringsLogo from '../images/brand-logos/twinstrings-logo.png';
-import trustedByBackground from '../images/trusted-by-background.png';
-import zee5Logo from '../images/brand-logos/zee5-logo.png';
-import zeemusicLogo from '../images/brand-logos/zeemusic-logo.png';
+import aqualensLogo from '../images/brand-logos/aqualens-logo.webp';
+import ceatLogo from '../images/brand-logos/ceat-logo.webp';
+import disneyLogo from '../images/brand-logos/disney-logo.webp';
+import fnpLogo from '../images/brand-logos/fnp-logo.webp';
+import jkTyreLogo from '../images/brand-logos/jkTyre-logo.webp';
+import minitvLogo from '../images/brand-logos/minitv-logo.webp';
+import netflixLogo from '../images/brand-logos/netflix-logo.webp';
+import qaaduLogo from '../images/brand-logos/qaadu-logo.webp';
+import samsungLogo from '../images/brand-logos/samsung-logo.webp';
+import sonymusicLogo from '../images/brand-logos/sonymusic-logo.webp';
+import springtekLogo from '../images/brand-logos/springtek-logo.webp';
+import tseriesLogo from '../images/brand-logos/tseries-logo.webp';
+import twinstringsLogo from '../images/brand-logos/twinstrings-logo.webp';
+import zee5Logo from '../images/brand-logos/zee5-logo.webp';
+import zeemusicLogo from '../images/brand-logos/zeemusic-logo.webp';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -75,19 +74,8 @@ export function Brands() {
     <section
       id="trusted"
       ref={sectionRef}
-      className="relative bg-black py-24 md:py-32 scroll-mt-24"
+      className="relative bg-white py-24 md:py-32 scroll-mt-24"
     >
-      {/* Background Image */}
-      <Image
-        src={trustedByBackground}
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-        loading="lazy"
-        quality={75}
-        placeholder="blur"
-      />
 
       {/* Header */}
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">

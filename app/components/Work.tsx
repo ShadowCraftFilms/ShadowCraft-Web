@@ -3,9 +3,9 @@
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useState, useRef } from 'react';
-import workfromhillsImage from '../images/web-shows/Workfromhills-Cover.png';
-import ninetelevenImage from '../images/web-shows/911GauravArora-cover.png';
-import boyshostelImage from '../images/web-shows/Boyshostel-cover.png';
+import workfromhillsImage from '../images/web-shows/Workfromhills-Cover.webp';
+import ninetelevenImage from '../images/web-shows/911GauravArora-cover.webp';
+import boyshostelImage from '../images/web-shows/Boyshostel-cover.webp';
 
 export function Work() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -29,7 +29,7 @@ export function Work() {
         category: 'To Do originals',
         description: '',
         link: 'https://youtube.com/playlist?list=PL85Emobn7q2ymwEAsGaQO7wdPTfQkoF_o&si=bdeDrQbYWNI7CK6T',
-        image: '/images/WebShows/dhruvTara.png',
+        image: '/images/WebShows/dhruvTara.webp',
         aspectRatio: 'aspect-video',
       },
       {
@@ -75,27 +75,27 @@ export function Work() {
       { title: 'Mera junior', category: 'Amit bhadana', link: 'https://youtu.be/YTRC7Ym7z1w?si=a2fh8C780F2tVa9D', image: 'https://i.ytimg.com/vi/YTRC7Ym7z1w/maxresdefault.jpg', aspectRatio: 'aspect-video' },
     ],
     'Verticals': [
-      { title: 'Kashish Mahajan', category: 'Instagram', link: 'https://www.instagram.com/reel/C6EGC7JJr2A', image: '/images/Verticals/KashishMahajan_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Harsh Beniwal', category: 'Instagram', link: 'https://www.instagram.com/reel/CuPQ7pCrPAW', image: '/images/Verticals/HarshBeniwal_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Amit Bhadouria', category: 'Instagram', link: 'https://www.instagram.com/reel/DG28xv1S7NS', image: '/images/Verticals/AmitBhadouria_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Aman Bhadouria', category: 'Instagram', link: 'https://www.instagram.com/reel/DFIWDi3N_Cy', image: '/images/Verticals/AmanBhadouriaa_1_Portronics.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Ashish Chanchlani', category: 'Instagram', link: 'https://www.instagram.com/reel/DPqHZ7TDDMt', image: '/images/Verticals/AshishChanchlani_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Ashish Chanchlani', category: 'Instagram', link: 'https://www.instagram.com/reel/DA2oXmsygUX', image: '/images/Verticals/AshishChanchlani_2.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPglz4ujHD1', image: '/images/Verticals/Havells_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPV_2gEjA5l', image: '/images/Verticals/Havells_2.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPVdTTXjMFI', image: '/images/Verticals/Havells_3.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPQTlsdDBGE', image: '/images/Verticals/Havells_4.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPOfo-2jDc6', image: '/images/Verticals/Havells_5.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DO_Bes1jJp-', image: '/images/Verticals/Havells_6.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DVljGiPkSyU', image: '/images/Verticals/PuravJha_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DT-hqFGkQvN', image: '/images/Verticals/PuravJha_2.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DNQgb2dMKRw', image: '/images/Verticals/PuravJha_3.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DMaUkwsNrgE', image: '/images/Verticals/PuravJha_4.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DKraiIePAwL', image: '/images/Verticals/PuravJha_5.png', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Kashish Mahajan', category: 'Instagram', link: 'https://www.instagram.com/reel/C6EGC7JJr2A', image: '/images/Verticals/KashishMahajan_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Harsh Beniwal', category: 'Instagram', link: 'https://www.instagram.com/reel/CuPQ7pCrPAW', image: '/images/Verticals/HarshBeniwal_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Amit Bhadouria', category: 'Instagram', link: 'https://www.instagram.com/reel/DG28xv1S7NS', image: '/images/Verticals/AmitBhadouria_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Aman Bhadouria', category: 'Instagram', link: 'https://www.instagram.com/reel/DFIWDi3N_Cy', image: '/images/Verticals/AmanBhadouriaa_1_Portronics.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Ashish Chanchlani', category: 'Instagram', link: 'https://www.instagram.com/reel/DPqHZ7TDDMt', image: '/images/Verticals/AshishChanchlani_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Ashish Chanchlani', category: 'Instagram', link: 'https://www.instagram.com/reel/DA2oXmsygUX', image: '/images/Verticals/AshishChanchlani_2.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPglz4ujHD1', image: '/images/Verticals/Havells_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPV_2gEjA5l', image: '/images/Verticals/Havells_2.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPVdTTXjMFI', image: '/images/Verticals/Havells_3.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPQTlsdDBGE', image: '/images/Verticals/Havells_4.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DPOfo-2jDc6', image: '/images/Verticals/Havells_5.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Havells', category: 'Havells', link: 'https://www.instagram.com/reel/DO_Bes1jJp-', image: '/images/Verticals/Havells_6.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DVljGiPkSyU', image: '/images/Verticals/PuravJha_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DT-hqFGkQvN', image: '/images/Verticals/PuravJha_2.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DNQgb2dMKRw', image: '/images/Verticals/PuravJha_3.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DMaUkwsNrgE', image: '/images/Verticals/PuravJha_4.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Purav jha', category: 'Purav jha', link: 'https://www.instagram.com/reel/DKraiIePAwL', image: '/images/Verticals/PuravJha_5.webp', aspectRatio: 'aspect-[9/16]' },
     ],
     'ADS': [
-      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDuITIbtTh_/?igsh=MTdvYnR4dWNuZHg3cg==', image: '/images/Ads/SundeepKishan_1.png', aspectRatio: 'aspect-[9/16]' },
-      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDQ9exiTuWc/?igsh=MThyd3N4ZHgwcWNieQ==', image: '/images/Ads/SundeepKishan_2.png', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDuITIbtTh_/?igsh=MTdvYnR4dWNuZHg3cg==', image: '/images/Ads/SundeepKishan_1.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDQ9exiTuWc/?igsh=MThyd3N4ZHgwcWNieQ==', image: '/images/Ads/SundeepKishan_2.webp', aspectRatio: 'aspect-[9/16]' },
       { title: 'Ulti Copy | Infinity Learn', category: 'Advertisement', link: 'https://youtu.be/9h2bG_DlFKI?si=f_uPDNSODwnoGydq', image: 'https://i.ytimg.com/vi/9h2bG_DlFKI/maxresdefault.jpg', aspectRatio: 'aspect-video' },
     ],
   };
