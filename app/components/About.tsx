@@ -88,7 +88,7 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-white py-20 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-white pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen"
     >
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
 

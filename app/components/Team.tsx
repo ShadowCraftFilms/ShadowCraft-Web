@@ -44,7 +44,7 @@ export function Team() {
     <section
       id="founder"
       ref={sectionRef}
-      className="relative bg-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-black pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen flex flex-col justify-center"
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-50" />

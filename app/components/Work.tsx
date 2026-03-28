@@ -104,13 +104,13 @@ export function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-black py-24 md:py-40 px-4 sm:px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-black pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen"
     >
       <div className="w-full max-w-none mx-auto">
 
         {/* HEADER */}
         <div
-          className="mb-16 md:mb-32"
+          className="mb-8 md:mb-12"
         >
           <p className="text-white/40 uppercase tracking-[0.3em] text-sm mb-6">
             Portfolio

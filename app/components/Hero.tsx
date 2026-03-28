@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-black scroll-mt-24"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-black"
     >
       {/* Film Grain Overlay */}
       <div className="absolute inset-0 z-10 opacity-40 mix-blend-overlay pointer-events-none">
@@ -40,39 +40,39 @@ export function Hero() {
           <div className="relative">
             <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-[0.05em] text-white mb-6 uppercase drop-shadow-lg flex flex-col items-center">
               <div className="flex items-center justify-center">
-                <span>S</span>
+                <span className='stroke-text drop-shadow-md'>S</span>
                 <motion.span
                   initial={{ width: 0, opacity: 0 }}
                   animate={{ width: 'auto', opacity: 1 }}
                   transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
                   style={{ willChange: "width, opacity" }}
-                  className="inline-block overflow-hidden whitespace-nowrap"
+                  className="inline-block overflow-hidden whitespace-nowrap stroke-text drop-shadow-md"
                 >
                   HADOW
                 </motion.span>
-                <span className="ml-[0.05em]">C</span>
+                <span className="ml-[0.05em] stroke-text drop-shadow-md">C</span>
                 <motion.span
                   initial={{ width: 0, opacity: 0 }}
                   animate={{ width: 'auto', opacity: 1 }}
                   transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
                   style={{ willChange: "width, opacity" }}
-                  className="inline-block overflow-hidden whitespace-nowrap"
+                  className="inline-block overflow-hidden whitespace-nowrap stroke-text drop-shadow-md"
                 >
                   RAFT
                 </motion.span>
-              </div>
-              <div className="flex items-center justify-center">
-                <span className="text-transparent stroke-text drop-shadow-md">F</span>
+                <span className="ml-[0.05em] stroke-text drop-shadow-md">F</span>
                 <motion.span
                   initial={{ width: 0, opacity: 0 }}
                   animate={{ width: 'auto', opacity: 1 }}
                   transition={{ delay: 1.0, duration: 1.5, ease: "easeInOut" }}
                   style={{ willChange: "width, opacity" }}
-                  className="inline-block overflow-hidden whitespace-nowrap text-transparent stroke-text drop-shadow-md"
+                  className="inline-block overflow-hidden whitespace-nowrap stroke-text drop-shadow-md"
                 >
                   ILMS
                 </motion.span>
               </div>
+              {/* <div className="flex items-center justify-center">
+              </div> */}
             </h1>
           </div>
 

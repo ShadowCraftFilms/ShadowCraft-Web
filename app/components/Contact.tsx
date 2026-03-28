@@ -43,7 +43,7 @@ export function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative bg-gradient-to-b from-black via-black/95 to-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-gradient-to-b from-black via-black/95 to-black pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen"
     >
       {/* Dramatic Light Leaks */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-2/3 bg-gradient-radial from-white/10 to-transparent blur-3xl opacity-40" />

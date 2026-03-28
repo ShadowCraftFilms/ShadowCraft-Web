@@ -27,8 +27,8 @@ export default function Home() {
   return (
     // This div clips horizontal overflow without affecting vertical scroll
     // Never use overflow-x-hidden on body/html — it breaks position:sticky
-    <div style={{ overflowX: 'clip' }}>
-      <main className="bg-black pt-20 md:pt-20">
+    <div className="scroll-smooth overflow-x-clip">
+      <main className="bg-black">
         <ScrollToTopOnLoad />
         <Navbar />
         <Hero />
