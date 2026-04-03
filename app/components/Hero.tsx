@@ -38,7 +38,7 @@ export function Hero() {
         <div className="w-full max-w-none mx-auto text-center flex flex-col items-center px-4 sm:px-8 md:px-12 lg:px-24">
 
           <div className="relative">
-            <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-[0.05em] text-white mb-6 uppercase drop-shadow-lg flex flex-col items-center">
+            <h1 className="text-[clamp(1.2rem,5.5vw,5.5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-[0.05em] text-white mb-6 uppercase drop-shadow-lg flex flex-col items-center">
               <div className="flex items-center justify-center">
                 <span className='stroke-text drop-shadow-md'>S</span>
                 <motion.span

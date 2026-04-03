@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import shadowcraftLogo from '../images/shadowcraftfilms-logo.jpeg';
 
 const navLinks = [
@@ -74,13 +73,10 @@ export function Navbar() {
               href="#home"
               className="flex items-center"
             >
-              <Image
-                src={shadowcraftLogo}
+              <img
+                src={shadowcraftLogo.src}
                 alt="Shadowcraft Films"
-                className="h-10 md:h-12 w-auto object-contain"
-                width={120}
-                height={48}
-                priority
+                className="h-10 md:h-12 object-contain"
               />
             </a>
             <button

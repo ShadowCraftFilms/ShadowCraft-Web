@@ -44,7 +44,7 @@ export function Team() {
     <section
       id="founder"
       ref={sectionRef}
-      className="relative bg-black pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen flex flex-col justify-center"
+      className="relative bg-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden"
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-50" />
@@ -59,7 +59,7 @@ export function Team() {
         />
       </div>
 
-      <div className="w-full max-w-none mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
