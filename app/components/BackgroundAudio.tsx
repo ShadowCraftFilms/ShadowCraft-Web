@@ -77,12 +77,12 @@ export function BackgroundAudio() {
 
   return (
     <>
-      <audio
+      {/* <audio
         ref={audioRef}
         src="/sound/Lights(chosic.com).mp3"
         loop
         preload="auto"
-      />
+      /> */}
       <button
         onClick={toggleSound}
         className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-black/80 transition-all duration-300 shadow-lg hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]"

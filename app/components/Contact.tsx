@@ -58,20 +58,20 @@ export function Contact() {
           transition={{ duration: 1 }}
           className="text-center mb-12 md:mb-20"
         >
-          <div className="inline-block mb-8 px-6 py-2 bg-white/10 border border-white/30 rounded-lg">
+          {/* <div className="inline-block mb-8 px-6 py-2 bg-white/10 border border-white/30 rounded-lg">
             <p className="text-white text-xs tracking-[0.4em] uppercase font-semibold">
               The Final Frame
             </p>
-          </div>
-          <h2 className="text-[clamp(2rem,9vw,7rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tight md:tracking-tighter text-white mb-6 md:mb-8">
+          </div> */}
+          <h2 className="text-[clamp(2rem,5.5vw,5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tight md:tracking-tighter text-white mb-6 md:mb-8">
             LET'S CREATE
             <br />
-            SOMETHING
+            SOMETHING MEANINGFUL
             <br />
-            <span className="text-transparent stroke-text">LEGENDARY</span>
+            <span className="text-[clamp(2rem,5.5vw,5rem)] font-bold leading-[1.02] sm:leading-[0.95] md:leading-[0.9] tracking-tight md:tracking-tighter text-white mb-6 md:mb-8">TOGETHER</span>
           </h2>
           <p className="text-base sm:text-lg md:text-2xl text-white/60 font-light max-w-2xl mx-auto">
-            Every masterpiece begins with a conversation.
+            Connect with us.
           </p>
         </motion.div>
 
@@ -81,9 +81,9 @@ export function Contact() {
             initial={{ opacity: 0, y: 40 }}
             animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="flex w-full max-w-2xl flex-col justify-center bg-gradient-to-br from-white/5 to-white/0 p-6 sm:p-8 md:p-12 rounded-xl border border-white/10 backdrop-blur-sm"
+            className="flex w-full max-w-4xl flex-col justify-center bg-gradient-to-br from-white/5 to-white/0 p-6 sm:p-8 md:p-12 rounded-xl border border-white/10 backdrop-blur-sm"
           >
-            <div className="space-y-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-16 md:gap-y-12">
               {/* Email */}
               <div className="group">
                 <div className="flex items-start gap-4 mb-3">
@@ -188,16 +188,16 @@ export function Contact() {
                     </div>
                   </div>
                 </div>
-                <div className="h-[1px] bg-white/10 group-hover:bg-white/30 transition-colors duration-300" />
+                {/* <div className="h-[1px] bg-white/10 group-hover:bg-white/30 transition-colors duration-300" /> */}
               </div>
             </div>
 
             {/* Quote */}
-            <div className="mt-12 md:mt-16 pt-12 md:pt-16 border-t border-white/10">
+            {/* <div className="mt-12 md:mt-16 pt-12 md:pt-16 border-t border-white/10">
               <blockquote className="text-xl sm:text-2xl md:text-3xl font-light text-white/80 italic leading-relaxed">
                 "Great stories deserve great execution."
               </blockquote>
-            </div>
+            </div> */}
           </motion.div>
         </div>
       </div>

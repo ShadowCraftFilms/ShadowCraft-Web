@@ -118,9 +118,8 @@ export function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="h-[1px] bg-gradient-to-r from-white/0 via-white/10 to-white/0 mb-12" />
+        {/* <div className="h-[1px] bg-gradient-to-r from-white/0 via-white/10 to-white/0 mb-12" />
 
-        {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
           <p className="text-white/50 text-xs sm:text-sm font-light">
             © {new Date().getFullYear()} Shadowcraft Films. All rights reserved.
@@ -142,12 +141,11 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Final Statement */}
         <div className="mt-12 md:mt-16 text-center">
           <p className="text-white/20 text-[0.6rem] sm:text-xs tracking-[0.4em] sm:tracking-[0.5em] uppercase font-light">
             Cinema is Forever
           </p>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

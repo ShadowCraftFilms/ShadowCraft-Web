@@ -99,8 +99,9 @@ export function Brands() {
           </h2>
 
           <p className="text-base sm:text-lg md:text-xl text-black/70 max-w-2xl mx-auto mb-10 font-light px-4">
-            Dive into our exclusive collection of original short films, web series, and acclaimed
-            cinematic concepts crafted by our visionary team.
+            To Do Originals is our creative space to produce series and short films that come from pure storytelling instinct.<br />
+            <br />
+            Open for collaborations with brands who believe in real, meaningful content.
           </p>
 
           <a
