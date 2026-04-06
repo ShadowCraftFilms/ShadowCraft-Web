@@ -101,18 +101,23 @@ export function About() {
             className="order-2 md:order-1 space-y-8 max-w-xl"
           >
             <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
-              We are the ultimate production house, Shadowcraft Films, and we are officially live.
-              With over 11 years of experience in producing digital content, we specialize in
-              delivering exceptional visual storytelling.
+              Shadowcraft Films was built with a simple belief that cinema should not be limited by budgets. It 
+              should be felt, experienced, and lived through every frame. 
+              We exist to bring real vision to life through visuals that are honest, natural, and emotionally 
+              driven. Whether it is a brand film, music video, or digital content, our focus is not just on how it 
+              looks, but on how it makes people feel.
             </p>
             <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
-              We create content for YouTubers and influencers, build powerful digital presences
-              for brands, and craft narratives through feature films and original series.
+             In just two years, Shadowcraft has grown on the strength of over 13 years of its founder’s 
+             experience, working across YouTube, television, OTT, and large-scale productions. From phone 
+             screens to cinematic formats, the journey has shaped a deep understanding of storytelling 
+             across every medium.
             </p>
-            <p className="text-base sm:text-lg text-black/60 leading-[1.9] tracking-tight">
-              Storytelling is at the heart of everything we do. But what sets us apart is our
-              commitment to transforming everyday content into a cinematic experience —
-              one that is immersive, intentional, and accessible.
+            <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
+              What sets us apart is our ability to deliver minimal yet premium visuals, crafted with intention, 
+              care, and loyalty towards every project we take on. 
+              Shadowcraft Films is for those who believe in their vision but often do not find the right 
+              execution within their budget. 
             </p>
           </motion.div>
 
@@ -171,8 +176,8 @@ export function About() {
             className="flex flex-col justify-end"
           >
             <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-black/90 mb-4 sm:mb-6">
-              Every frame is a<br />
-              <span className="font-bold italic">statement.</span>
+              Cinema, for us, is not just storytelling.<br />
+              <span className="font-bold italic">It is a new beginning, every single day. .</span>
             </p>
             <p className="text-base sm:text-lg text-black/60 leading-relaxed">
               We believe that cinema is not just about capturing moments — it's about

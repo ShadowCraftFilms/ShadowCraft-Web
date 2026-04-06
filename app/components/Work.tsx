@@ -112,14 +112,11 @@ export function Work() {
         <div
           className="mb-8 md:mb-12"
         >
-          <p className="text-white/40 uppercase tracking-[0.3em] text-sm mb-6">
-            Portfolio
-          </p>
           <h2 className="text-[clamp(2.4rem,10vw,7rem)] font-bold text-white tracking-tight">
             OUR WORK
           </h2>
           <p className="text-white/60 text-base sm:text-lg md:text-xl mt-4 sm:mt-6 max-w-2xl">
-            Stories engineered for emotion. Built for the big screen.
+            More than visuals, we create impact.
           </p>
         </div>
 

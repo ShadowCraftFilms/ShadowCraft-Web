@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import { BackgroundAudio } from "./components/BackgroundAudio";
+import { InteractiveAudio } from "./components/InteractiveAudio";
 
 export const metadata: Metadata = {
   title: "Shadowcraft Films | Leading Production House",
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <BackgroundAudio />
+        <InteractiveAudio />
         {children}
       </body>
     </html>
