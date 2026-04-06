@@ -106,7 +106,7 @@ export function Work() {
       ref={sectionRef}
       className="relative bg-black pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen"
     >
-      <div className="w-full max-w-none mx-auto">
+      <div className="w-full max-w-none mx-auto px-4 sm:px-8 md:px-12 lg:px-24 relative z-10">
 
         {/* HEADER */}
         <div

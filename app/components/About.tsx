@@ -101,23 +101,23 @@ export function About() {
             className="order-2 md:order-1 space-y-8 max-w-xl"
           >
             <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
-              Shadowcraft Films was built with a simple belief that cinema should not be limited by budgets. It 
-              should be felt, experienced, and lived through every frame. 
-              We exist to bring real vision to life through visuals that are honest, natural, and emotionally 
-              driven. Whether it is a brand film, music video, or digital content, our focus is not just on how it 
+              Shadowcraft Films was built with a simple belief that cinema should not be limited by budgets. It
+              should be felt, experienced, and lived through every frame.
+              We exist to bring real vision to life through visuals that are honest, natural, and emotionally
+              driven. Whether it is a brand film, music video, or digital content, our focus is not just on how it
               looks, but on how it makes people feel.
             </p>
             <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
-             In just two years, Shadowcraft has grown on the strength of over 13 years of its founder’s 
-             experience, working across YouTube, television, OTT, and large-scale productions. From phone 
-             screens to cinematic formats, the journey has shaped a deep understanding of storytelling 
-             across every medium.
+              In just two years, Shadowcraft has grown on the strength of over 13 years of its founder’s
+              experience, working across YouTube, television, OTT, and large-scale productions. From phone
+              screens to cinematic formats, the journey has shaped a deep understanding of storytelling
+              across every medium.
             </p>
             <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
-              What sets us apart is our ability to deliver minimal yet premium visuals, crafted with intention, 
-              care, and loyalty towards every project we take on. 
-              Shadowcraft Films is for those who believe in their vision but often do not find the right 
-              execution within their budget. 
+              What sets us apart is our ability to deliver minimal yet premium visuals, crafted with intention,
+              care, and loyalty towards every project we take on.
+              Shadowcraft Films is for those who believe in their vision but often do not find the right
+              execution within their budget.
             </p>
           </motion.div>
 
@@ -134,22 +134,22 @@ export function About() {
         </div>
 
         {/* ── Stats Cards ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-black/10 mb-32">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-black/10 mb-16 md:mb-24">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
               initial={{ opacity: 0, y: 30 }}
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative bg-black overflow-hidden cursor-default p-10 md:p-14 flex flex-col justify-between"
+              className="group relative bg-black overflow-hidden cursor-default p-6 md:p-10 flex flex-col justify-between"
             >
               <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-0" />
               <div className="relative z-10">
-                <p className="text-[clamp(3rem,8vw,5rem)] font-black tracking-tighter leading-none text-white group-hover:text-black transition-colors duration-300 mb-3">
+                <p className="text-[clamp(2.5rem,6vw,4rem)] font-black tracking-tighter leading-none text-white group-hover:text-black transition-colors duration-300 mb-2">
                   {s.value}
                 </p>
-                <div className="h-px bg-white/20 group-hover:bg-black/15 w-10 group-hover:w-16 transition-all duration-500 mb-4" />
-                <p className="text-sm tracking-widest uppercase font-semibold text-white/50 group-hover:text-black/50 transition-colors duration-300">
+                <div className="h-px bg-white/20 group-hover:bg-black/15 w-8 group-hover:w-16 transition-all duration-500 mb-3" />
+                <p className="text-xs sm:text-sm tracking-widest uppercase font-semibold text-white/50 group-hover:text-black/50 transition-colors duration-300">
                   {s.label}
                 </p>
               </div>
@@ -158,13 +158,13 @@ export function About() {
         </div>
 
         {/* ── Manifesto ── */}
-        <div className="grid md:grid-cols-2 gap-16 mb-32">
+        <div className="grid md:grid-cols-2 gap-16 mb-32 items-start">
           <motion.div
             initial={{ opacity: 0, x: -100 }}
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
             transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
           >
-            <h2 className="text-[clamp(1.8rem,6vw,3.5rem)] font-bold leading-[1.1] tracking-tighter text-black mb-8">
+            <h2 className="text-[clamp(1.8rem,6vw,3.5rem)] font-bold leading-[1.1] tracking-tighter text-black">
               OUR<br />MANIFESTO
             </h2>
           </motion.div>
@@ -173,11 +173,11 @@ export function About() {
             initial={{ opacity: 0, x: 100 }}
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.6, 0.05, 0.01, 0.9] }}
-            className="flex flex-col justify-end"
+            className="flex flex-col md:pl-12 pt-2"
           >
             <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed text-black/90 mb-4 sm:mb-6">
               Cinema, for us, is not just storytelling.<br />
-              <span className="font-bold italic">It is a new beginning, every single day. .</span>
+              <span className="font-bold text-xl sm:text-xl md:text-2xl lg:text-3xl">It is a new beginning, every single day.</span>
             </p>
             {/* <p className="text-base sm:text-lg text-black/60 leading-relaxed">
               We believe that cinema is not just about capturing moments — it's about

@@ -12,8 +12,6 @@ export function InteractiveAudio() {
     const audio = tickAudioRef.current;
     if (!audio) return;
 
-    let lastScrollY = window.scrollY;
-
     const playTick = () => {
       const now = Date.now();
       if (now - lastTickTimeRef.current < TICK_COOLDOWN) return;
@@ -26,27 +24,11 @@ export function InteractiveAudio() {
     };
 
     const handleClick = () => playTick();
-    
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const distance = Math.abs(currentScrollY - lastScrollY);
-
-      // A single mouse wheel notch physically scrolls the page by ~100 pixels.
-      // By using a strict distance threshold, we guarantee exactly ONE tick 
-      // per wheel notch. This solves the double-tick issue caused by the browser's 
-      // smooth-scrolling generating multiple long-lasting scroll events.
-      if (distance >= 80) {
-        playTick();
-        lastScrollY = currentScrollY;
-      }
-    };
 
     window.addEventListener('click', handleClick);
-    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('click', handleClick);
-      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 

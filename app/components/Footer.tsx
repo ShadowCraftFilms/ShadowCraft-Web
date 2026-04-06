@@ -20,7 +20,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="relative bg-gradient-to-b from-black via-black/98 to-black border-t border-white/10 py-16 md:py-20 px-4 sm:px-6">
+    <footer className="relative bg-gradient-to-b from-black via-black/98 to-black border-t border-white/10 pt-10 pb-16 md:pt-12 md:pb-20 px-4 sm:px-6">
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-30" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
