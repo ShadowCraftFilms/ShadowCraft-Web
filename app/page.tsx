@@ -16,6 +16,9 @@ const Brands = dynamic(() => import('./components/Brands').then(mod => ({ defaul
 const Team = dynamic(() => import('./components/Team').then(mod => ({ default: mod.Team })), {
   loading: () => <div className="min-h-[50vh] bg-black" />,
 });
+const WhatWeDo = dynamic(() => import('./components/WhatWeDo').then(mod => ({ default: mod.WhatWeDo })), {
+  loading: () => <div className="min-h-[50vh] bg-black" />,
+});
 const Contact = dynamic(() => import('./components/Contact').then(mod => ({ default: mod.Contact })), {
   loading: () => <div className="min-h-[50vh] bg-black" />,
 });
@@ -34,6 +37,7 @@ export default function Home() {
         <Hero />
         <Work />
         <About />
+        <WhatWeDo />
         <Brands />
         <Team />
         <Contact />

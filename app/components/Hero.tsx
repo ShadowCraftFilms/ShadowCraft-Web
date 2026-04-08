@@ -23,9 +23,9 @@ export function Hero() {
           muted
           playsInline
           preload="auto"
-          poster="https://res.cloudinary.com/dhlwv9p64/video/upload/so_0,w_1280,q_auto:eco,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.jpg"
+          poster="https://res.cloudinary.com/dhlwv9p64/video/upload/v1775652661/showreel_updated_lnpxkv.jpg"
         >
-          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/q_auto:eco,f_auto/v1773255073/Shadow_Craft_Films_2_jzhm7x.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/v1775652661/showreel_updated_lnpxkv.mp4" type="video/mp4" />
         </video>
       </div>
 

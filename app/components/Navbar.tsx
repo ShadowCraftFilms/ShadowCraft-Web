@@ -53,11 +53,23 @@ export function Navbar() {
   }, [isMenuOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 z-50 w-full transition-transform duration-500 ${
-        isVisible ? 'translate-y-0' : '-translate-y-full'
-      }`}
-    >
+    <>
+      {/* Invisible hover trigger area at top of screen for desktop */}
+      <div 
+        className="fixed top-0 left-0 w-full h-16 z-40 hidden md:block" 
+        onMouseEnter={() => setIsVisible(true)}
+      />
+
+      <nav
+        onMouseLeave={() => {
+          if (window.scrollY > 20 && !isMenuOpen) {
+            setIsVisible(false);
+          }
+        }}
+        className={`fixed top-0 left-0 z-50 w-full transition-transform duration-500 ${
+          isVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
       <div
         className={`pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
           isMenuOpen ? 'bg-white' : 'bg-black/80 backdrop-blur-md'
@@ -98,6 +110,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
+                  onClick={() => setIsVisible(false)}
                   className="text-white/70 hover:text-white transition-colors duration-300 text-xs uppercase tracking-[0.3em]"
                 >
                   {link.label}
@@ -116,7 +129,10 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setIsVisible(false);
+                  }}
                   className="text-black text-lg uppercase tracking-[0.2em] transition-all duration-300 hover:text-black/60"
                   style={{ transitionDelay: isMenuOpen ? `${index * 40}ms` : '0ms' }}
                 >
@@ -127,6 +143,7 @@ export function Navbar() {
           </div>
         </div>
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }

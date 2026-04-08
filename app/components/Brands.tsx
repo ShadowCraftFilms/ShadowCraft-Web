@@ -74,7 +74,7 @@ export function Brands() {
     <section
       id="trusted"
       ref={sectionRef}
-      className="relative bg-white pt-16 md:pt-24 pb-20 flex flex-col justify-center min-h-screen"
+      className="relative bg-white pt-0 pb-20 flex flex-col justify-center min-h-screen"
     >
 
       {/* Header */}
