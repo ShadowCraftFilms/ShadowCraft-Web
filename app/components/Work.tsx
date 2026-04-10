@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { useState, useRef } from 'react';
+import { useState, useRef, Fragment } from 'react';
 import workfromhillsImage from '../images/web-shows/Workfromhills-Cover.webp';
 import ninetelevenImage from '../images/web-shows/911GauravArora-cover.webp';
 import boyshostelImage from '../images/web-shows/Boyshostel-cover.webp';
@@ -140,18 +140,21 @@ export function Work() {
         </div>
 
         {/* TABS */}
-        <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-12 sm:mb-16">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-6 py-2 text-sm md:text-base tracking-[0.2em] uppercase transition-all duration-300 border ${activeCategory === category
-                ? 'border-white text-white font-bold'
-                : 'border-transparent text-white/50 hover:text-white'
-                }`}
-            >
-              {category}
-            </button>
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-4 md:gap-8 mb-12 sm:mb-16">
+          {categories.map((category, index) => (
+            <Fragment key={category}>
+              <button
+                onClick={() => setActiveCategory(category)}
+                className={`px-3 sm:px-6 py-2 text-xs sm:text-sm md:text-base tracking-[0.1em] sm:tracking-[0.2em] uppercase transition-all duration-300 border ${activeCategory === category
+                  ? 'border-white text-white font-bold'
+                  : 'border-transparent text-white/50 hover:text-white'
+                  }`}
+              >
+                {category}
+              </button>
+              {/* Force line break after 'Music Videos' (index 1) on mobile */}
+              {index === 1 && <div className="w-full sm:hidden"></div>}
+            </Fragment>
           ))}
         </div>
 

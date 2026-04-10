@@ -30,7 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased" suppressHydrationWarning>
-        <BackgroundAudio />
         <InteractiveAudio />
         {children}
       </body>

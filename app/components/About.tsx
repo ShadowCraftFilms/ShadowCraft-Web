@@ -87,6 +87,7 @@ export function About() {
   return (
     <section
       id="about"
+      ref={sectionRef}
       className="relative bg-white pt-12 lg:pt-16 pb-16 px-4 sm:px-6 overflow-hidden min-h-screen"
     >
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
