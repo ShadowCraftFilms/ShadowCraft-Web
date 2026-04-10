@@ -16,11 +16,27 @@ export function Navbar() {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
+  const isNavigating = useRef(false);
+
+  const handleLinkClick = () => {
+    isNavigating.current = true;
+    setIsVisible(false);
+    setIsMenuOpen(false);
+    // Ignore automatic scroll events while the browser jumps/smooth-scrolls to anchor
+    setTimeout(() => {
+      isNavigating.current = false;
+    }, 1000);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - lastScrollY.current;
+
+      if (isNavigating.current) {
+        lastScrollY.current = currentScrollY;
+        return;
+      }
 
       setHasScrolled(currentScrollY > 20);
 
@@ -53,8 +69,13 @@ export function Navbar() {
   }, [isMenuOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 z-50 w-full transition-transform duration-500 ${
+    <>
+      <div 
+        className="fixed top-0 left-0 w-full h-6 z-[60]"
+        onMouseEnter={() => setIsVisible(true)}
+      />
+      <nav
+        className={`fixed top-0 left-0 z-50 w-full transition-transform duration-500 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
@@ -71,6 +92,7 @@ export function Navbar() {
           >
             <a
               href="#home"
+              onClick={handleLinkClick}
               className="flex items-center"
             >
               <img
@@ -98,6 +120,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
+                  onClick={handleLinkClick}
                   className="text-white/70 hover:text-white transition-colors duration-300 text-xs uppercase tracking-[0.3em]"
                 >
                   {link.label}
@@ -116,7 +139,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={handleLinkClick}
                   className="text-black text-lg uppercase tracking-[0.2em] transition-all duration-300 hover:text-black/60"
                   style={{ transitionDelay: isMenuOpen ? `${index * 40}ms` : '0ms' }}
                 >
@@ -128,5 +151,6 @@ export function Navbar() {
         </div>
       </div>
     </nav>
+    </>
   );
 }

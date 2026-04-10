@@ -44,7 +44,7 @@ export function WhatWeDo() {
     <section
       id="what-we-do"
       ref={sectionRef}
-      className="relative bg-black pt-24 pb-32 md:pb-52 px-4 sm:px-6 overflow-hidden min-h-screen flex items-center"
+      className="relative bg-black py-12 md:py-20 px-4 sm:px-6 overflow-hidden min-h-screen flex items-center"
     >
       {/* Cinematic Background Elements */}
       <div className="absolute inset-0 z-0">
@@ -70,14 +70,14 @@ export function WhatWeDo() {
               <span className="w-12 h-px bg-white/20" />
               Our Expertise
             </p>
-            <h2 className="text-[clamp(3.5rem,12vw,7.5rem)] font-black tracking-tighter text-white leading-[0.9] mb-4">
+            <h2 className="text-[clamp(2.5rem,8vw,5.5rem)] font-black tracking-tighter text-white leading-[0.9] mb-4">
               WHAT<br />WE DO
             </h2>
             <div className="w-24 h-2 bg-white mt-10 md:mt-16 sm:block hidden" />
           </motion.div>
 
           {/* Services List Section */}
-          <div className="flex flex-col w-full mt-12 lg:mt-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-0 w-full mt-12 lg:mt-0 lg:ml-12">
             {services.map((service, index) => (
               <motion.div
                 key={index}
@@ -88,10 +88,10 @@ export function WhatWeDo() {
                   delay: 0.1 + index * 0.1,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group border-b border-white/10 py-6 md:py-8 cursor-default"
+                className="group border-b border-white/10 py-5 cursor-default relative overflow-hidden"
               >
                 <div className="flex items-center gap-6">
-                  <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tighter text-white/90 group-hover:text-white transition-all duration-500 leading-none">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tighter text-white/80 group-hover:text-white group-hover:translate-x-2 transition-all duration-500 leading-none">
                     {service}
                   </h3>
                 </div>

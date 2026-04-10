@@ -87,18 +87,17 @@ export function About() {
   return (
     <section
       id="about"
-      ref={sectionRef}
-      className="relative bg-white pt-16 md:pt-24 pb-20 px-4 sm:px-6 overflow-hidden min-h-screen"
+      className="relative bg-white pt-12 lg:pt-16 pb-16 px-4 sm:px-6 overflow-hidden min-h-screen"
     >
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
 
         {/* ── About Shadowcraft ── */}
-        <div className="grid md:grid-cols-2 gap-16 mb-20 items-start">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-10 mb-6 md:mb-8 items-start">
           <motion.div
             initial={{ opacity: 0, x: -100 }}
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
             transition={{ duration: 1, ease: [0.6, 0.05, 0.01, 0.9] }}
-            className="order-2 md:order-1 space-y-8 max-w-xl"
+            className="order-2 md:order-1 space-y-3 lg:space-y-4 max-w-xl"
           >
             <p className="text-base sm:text-lg text-black/80 leading-[1.9] tracking-tight">
               Shadowcraft Films was built with a simple belief that cinema should not be limited by budgets. It
@@ -127,25 +126,25 @@ export function About() {
             transition={{ duration: 1, delay: 0.2, ease: [0.6, 0.05, 0.01, 0.9] }}
             className="order-1 md:order-2 flex justify-start md:justify-end"
           >
-            <h2 className="text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.05] tracking-tighter text-black text-left md:text-right">
+            <h2 className="text-[clamp(2.5rem,6vw,4rem)] font-bold leading-[1.05] tracking-tighter text-black text-left md:text-right">
               ABOUT<br />SHADOWCRAFT<br />FILMS
             </h2>
           </motion.div>
         </div>
 
         {/* ── Stats Cards ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-black/10 mb-16 md:mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-black/10 mb-10 md:mb-12">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
               initial={{ opacity: 0, y: 30 }}
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative bg-black overflow-hidden cursor-default p-6 md:p-10 flex flex-col justify-between"
+              className="group relative bg-black overflow-hidden cursor-default p-4 lg:p-6 flex flex-col justify-between"
             >
               <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-0" />
               <div className="relative z-10">
-                <p className="text-[clamp(2.5rem,6vw,4rem)] font-black tracking-tighter leading-none text-white group-hover:text-black transition-colors duration-300 mb-2">
+                <p className="text-[clamp(2rem,4vw,3.5rem)] font-black tracking-tighter leading-none text-white group-hover:text-black transition-colors duration-300 mb-2">
                   {s.value}
                 </p>
                 <div className="h-px bg-white/20 group-hover:bg-black/15 w-8 group-hover:w-16 transition-all duration-500 mb-3" />

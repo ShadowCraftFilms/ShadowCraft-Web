@@ -44,7 +44,7 @@ export function Team() {
     <section
       id="founder"
       ref={sectionRef}
-      className="relative bg-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
+      className="relative bg-black py-8 md:py-10 px-4 sm:px-6 overflow-hidden min-h-screen flex items-center w-full"
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-50" />
@@ -59,19 +59,19 @@ export function Team() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10 w-full">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
-          className="mb-12 md:mb-16"
+          className="mb-8 md:mb-10"
         >          <div className="mb-4 inline-block px-4 py-2 bg-white/10 rounded-lg border border-white/30">
             <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Meet The Visionary</p>
-          </div>          <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white mb-4 md:mb-6">
+          </div>          <h2 className="text-[clamp(3.5rem,8vw,6rem)] font-bold leading-none tracking-tighter text-white mb-3 md:mb-4">
             OUR FOUNDER
           </h2>
-          <p className="text-base sm:text-lg md:text-2xl text-white/60 font-light max-w-2xl">
+          <p className="text-base sm:text-lg md:text-xl text-white/60 font-light max-w-2xl">
             The voice behind Shadowcraft Films, shaping stories with empathy and a
             relentless eye for everyday beauty.
           </p>
@@ -84,7 +84,7 @@ export function Team() {
           className="relative touch-no-hover overflow-hidden border-2 border-white/30 bg-gradient-to-br from-white/10 to-white/0 rounded-xl shadow-2xl shadow-white/10 backdrop-blur-sm hover:border-white/50 hover:shadow-white/20 transition-all duration-500"
         >
           <div className="grid md:grid-cols-[1.1fr_1.9fr]">
-            <div className="relative min-h-[240px] sm:min-h-[320px] md:min-h-[420px]">
+            <div className="relative min-h-[220px] sm:min-h-[280px] md:min-h-0 md:h-full">
               <Image
                 src={founderImage}
                 alt="Shadowcraft Films founder"
@@ -94,21 +94,21 @@ export function Team() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
             </div>
-            <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-gradient-to-br from-white/10 to-transparent">
-              <p className="text-sm sm:text-base md:text-lg text-white/80 leading-relaxed font-light">
-                <span className="block mb-4">
+            <div className="p-6 md:p-8 lg:p-10 flex flex-col justify-center bg-gradient-to-br from-white/10 to-transparent">
+              <p className="text-sm sm:text-base md:text-base lg:text-lg text-white/80 leading-relaxed font-light">
+                <span className="block mb-3 md:mb-4">
                   I am a filmmaker whose vision goes beyond making videos look beautiful. For me, it is about 
                   helping people truly see and feel what the story holds, whether it is an ad, a music video, or a 
                   product film. 
                 </span>
-                <span className="block mb-4">
+                <span className="block mb-3 md:mb-4">
                   My work is to make the viewer feel something through the visuals I create. I focus on capturing 
                   moments in the most natural and honest way, so they connect without effort and stay with you. 
                 </span>
-                <span className="block mb-4">
+                <span className="block mb-3 md:mb-4">
                   Cinema, for me, is not just fiction. It is a new beginning, every single day. 
                 </span>
-              <span className="block mb-4">
+              <span className="block mb-1">
                 I'm Nitin Goyal. And I'm just someone who believes that every story deserves to be felt. 
               </span>
               </p>

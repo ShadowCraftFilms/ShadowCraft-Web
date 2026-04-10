@@ -51,7 +51,7 @@ export function Contact() {
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
 
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Final Frame Header */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -73,11 +73,11 @@ export function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-12"
+            className="flex flex-col gap-12 items-end md:items-start text-right md:text-left w-full mt-8 md:mt-0"
           >
             {/* Email Section */}
             <div className="group relative">
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 items-end md:items-start">
                 <p className="text-white/30 text-[10px] tracking-[0.4em] uppercase font-bold">
                   Email Inquiry
                 </p>
@@ -88,11 +88,11 @@ export function Contact() {
                   Nitin@shadowcraftfilms.com
                 </a>
               </div>
-              <div className="absolute -bottom-4 left-0 w-12 h-[1px] bg-white/20 group-hover:w-full transition-all duration-700 ease-in-out" />
+              <div className="absolute -bottom-4 right-0 md:right-auto md:left-0 w-12 h-[1px] bg-white/20 group-hover:w-full transition-all duration-700 ease-in-out" />
             </div>
 
             {/* Social Section */}
-            <div className="flex flex-col gap-6 mt-4">
+            <div className="flex flex-col gap-6 mt-4 items-end md:items-start">
               <p className="text-white/30 text-[10px] tracking-[0.4em] uppercase font-bold">
                 Social Connection
               </p>
