@@ -23,6 +23,128 @@ import paradiseBiryaniLogo from '../images/brand-logos/paradisebiryani-logo.webp
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
+function MarqueeTrack({ brands }: { brands: { name: string; logo: any }[] }) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const rafIdRef = useRef<number>(0);
+
+  useEffect(() => {
+    const inner = innerRef.current;
+    if (!inner) return;
+
+    let pos = 0;
+    let setWidth = 0;
+    let rafId: number;
+
+    const startAnimation = () => {
+      // scrollWidth = both sets combined; half = one set
+      setWidth = inner.scrollWidth / 2;
+      if (setWidth === 0) return;
+
+      const speed = 1.2;
+
+      const tick = () => {
+        pos -= speed;
+        if (pos <= -setWidth) {
+          pos = 0;
+        }
+        inner.style.transform = `translateX(${pos}px)`;
+        rafId = requestAnimationFrame(tick);
+      };
+
+      rafId = requestAnimationFrame(tick);
+      rafIdRef.current = rafId;
+    };
+
+    // Measure only after fonts + images are fully laid out
+    // Use a generous timeout fallback in case load events are missed
+    let started = false;
+    const tryStart = () => {
+      if (started) return;
+      started = true;
+      cancelAnimationFrame(rafId);
+      // Two RAF frames to let Next.js Image components finish layout
+      requestAnimationFrame(() => requestAnimationFrame(startAnimation));
+    };
+
+    const imgs = Array.from(inner.querySelectorAll('img'));
+    const unloaded = imgs.filter(img => !img.complete);
+
+    if (unloaded.length === 0) {
+      tryStart();
+    } else {
+      let count = 0;
+      unloaded.forEach(img => {
+        img.addEventListener('load', () => { count++; if (count >= unloaded.length) tryStart(); }, { once: true });
+        img.addEventListener('error', () => { count++; if (count >= unloaded.length) tryStart(); }, { once: true });
+      });
+      // Fallback: start after 1s regardless
+      setTimeout(tryStart, 1000);
+    }
+
+    return () => cancelAnimationFrame(rafIdRef.current);
+  }, []);
+
+  return (
+    <div
+      ref={innerRef}
+      style={{ display: 'flex', width: 'max-content', alignItems: 'center' }}
+    >
+      {/* Set A */}
+      {brands.map((brand, index) => (
+        <div key={`a-${index}`} style={{ flexShrink: 0, position: 'relative', width: 'clamp(90px, 12vw, 200px)', height: 'clamp(50px, 7vw, 100px)', margin: '0 clamp(16px, 2.5vw, 40px)' }}>
+          {typeof brand.logo === 'string' ? (
+            <img 
+              src={brand.logo} 
+              alt={brand.name} 
+              style={{ 
+                width: '100%', 
+                height: '100%', 
+                objectFit: 'contain', 
+                opacity: 0.7, 
+                filter: 'brightness(0) invert(1)' 
+              }} 
+            />
+          ) : (
+            <Image 
+              src={brand.logo} 
+              alt={brand.name} 
+              fill 
+              sizes="(max-width: 480px) 90px, (max-width: 1024px) 140px, 200px" 
+              style={{ objectFit: 'contain' }} 
+            />
+          )}
+        </div>
+      ))}
+      {/* Set B — identical clone for seamless loop */}
+      {brands.map((brand, index) => (
+        <div key={`b-${index}`} style={{ flexShrink: 0, position: 'relative', width: 'clamp(90px, 12vw, 200px)', height: 'clamp(50px, 7vw, 100px)', margin: '0 clamp(16px, 2.5vw, 40px)' }}>
+          {typeof brand.logo === 'string' ? (
+            <img 
+              src={brand.logo} 
+              alt={brand.name} 
+              style={{ 
+                width: '100%', 
+                height: '100%', 
+                objectFit: 'contain', 
+                opacity: 0.7, 
+                filter: 'brightness(0) invert(1)' 
+              }} 
+            />
+          ) : (
+            <Image 
+              src={brand.logo} 
+              alt={brand.name} 
+              fill 
+              sizes="(max-width: 480px) 90px, (max-width: 1024px) 140px, 200px" 
+              style={{ objectFit: 'contain' }} 
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Brands() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -56,14 +178,14 @@ export function Brands() {
   const brands = [
     { name: 'SWISS BEAUTY', logo: '/logos/swiss-beauty.svg' },
     { name: 'Blackberry', logo: '/logos/blackberry.svg' },
-    { name: 'samsung', logo: '/logos/samsung.svg' },
-    { name: 'oppo', logo: '/logos/oppo.svg' },
-    { name: 'vivo', logo: '/logos/vivo.svg' },
-    { name: 'havells', logo: '/logos/havells.svg' },
+    { name: 'Samsung', logo: '/logos/samsung.svg' },
+    { name: 'Oppo', logo: '/logos/oppo.svg' },
+    { name: 'Vivo', logo: '/logos/vivo.svg' },
+    { name: 'Havells', logo: '/logos/havells.svg' },
     { name: 'Raymond', logo: raymondLogo },
     { name: 'Sprite', logo: spriteLogo },
-    { name: 'OGBeauty', logo: OGBeautyLogo },
-    { name: 'pradisebiryani', logo: paradiseBiryaniLogo },
+    { name: 'OG Beauty', logo: OGBeautyLogo },
+    { name: 'Paradise Biryani', logo: paradiseBiryaniLogo },
     { name: 'NETFLIX', logo: netflixLogo },
     { name: 'T-SERIES', logo: tseriesLogo },
     { name: 'ZEE5', logo: zee5Logo },
@@ -80,16 +202,12 @@ export function Brands() {
     { name: 'CEAT', logo: ceatLogo },
   ];
 
-  // Duplicate sets to match -250% scroll for seamless loop
-  const repeated = [...brands, ...brands, ...brands, ...brands];
-
   return (
     <section
       id="trusted"
       ref={sectionRef}
       className="relative bg-white pt-0 pb-20 flex flex-col justify-center min-h-screen"
     >
-
       {/* Header */}
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
         <motion.div
@@ -98,14 +216,6 @@ export function Brands() {
           transition={{ duration: 1 }}
           className="text-center mb-12 md:mb-16 flex flex-col items-center"
         >
-          {/* <div className="inline-flex items-center gap-3 mb-6 px-4 py-2 bg-red-600/10 rounded-full border border-red-600/20 backdrop-blur-sm">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-red-600">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-            </svg>
-            <span className="text-sm font-semibold tracking-widest uppercase text-black">Featured Channel</span>
-          </div> */}
-
-
           <h2 className="text-[clamp(2.5rem,7vw,5.5rem)] font-bold tracking-tighter text-black mt-14 mb-4 leading-[1.05]">
             TODO ORIGINALS
             <br />
@@ -133,80 +243,11 @@ export function Brands() {
       </div>
 
       {/* ── Marquee ── */}
-      <div className="relative z-10 w-full bg-black mt-12" style={{ overflow: 'hidden' }}>
-        <style>{`
-          @keyframes marquee-scroll {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-250%); }
-          }
-          .marquee-track {
-            display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-            /* max-content so the row never wraps — critical on mobile */
-            width: max-content;
-            animation: marquee-scroll 6s linear infinite;
-            pointer-events: none;
-            /* GPU compositing — prevents jank on mobile */
-            will-change: transform;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-          }
-          @media (min-width: 768px) {
-            .marquee-track { animation-duration: 25s; }
-          }
-
-          /* Logo slot — responsive sizing via media queries */
-          .marquee-item {
-            flex-shrink: 0;
-            position: relative;
-            /* Mobile: small enough to show 3-4 logos at once */
-            width: 90px;
-            height: 50px;
-            margin: 0 16px;
-          }
-          @media (min-width: 480px) {
-            .marquee-item { width: 110px; height: 60px; margin: 0 20px; }
-          }
-          @media (min-width: 640px) {
-            .marquee-item { width: 140px; height: 72px; margin: 0 28px; }
-          }
-          @media (min-width: 1024px) {
-            .marquee-item { width: 200px; height: 100px; margin: 0 40px; }
-          }
-
-          /* Strip padding via pseudo element so overflow:hidden doesn't clip logos */
-          .marquee-strip {
-            padding: 28px 0;
-          }
-          @media (min-width: 768px) {
-            .marquee-strip { padding: 36px 0; }
-          }
-        `}</style>
-
-        <div className="marquee-strip">
-          <div className="marquee-track">
-            {repeated.map((brand, index) => (
-              <div key={index} className="marquee-item">
-                {typeof brand.logo === 'string' ? (
-                  <img
-                    src={brand.logo}
-                    alt={brand.name}
-                    className="w-full h-full object-contain opacity-70 hover:opacity-100 transition duration-300 invert brightness-200"
-                  />
-                ) : (
-                  <Image
-                    src={brand.logo}
-                    alt={brand.name}
-                    fill
-                    sizes="(max-width: 480px) 90px, (max-width: 640px) 110px, (max-width: 1024px) 140px, 200px"
-                    className="object-contain"
-                  />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+      <div
+        className="relative z-10 w-full bg-black mt-12"
+        style={{ overflow: 'hidden', padding: '28px 0' }}
+      >
+        <MarqueeTrack brands={brands} />
       </div>
 
       {/* Bottom Statement */}

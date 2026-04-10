@@ -44,7 +44,7 @@ export function Team() {
     <section
       id="founder"
       ref={sectionRef}
-      className="relative bg-black pt-0 pb-24 md:pb-32 px-4 sm:px-6 overflow-hidden"
+      className="relative bg-black py-24 md:py-32 px-4 sm:px-6 overflow-hidden scroll-mt-24"
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl opacity-50" />
@@ -59,18 +59,16 @@ export function Team() {
         />
       </div>
 
-      <div className="w-full max-w-none mx-auto px-4 sm:px-8 md:px-12 lg:px-24 relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
-          className="mb-8 md:mb-12"
-        >
-          {/* <div className="mb-4 inline-block px-4 py-2 bg-white/10 rounded-lg border border-white/30">
+          className="mb-12 md:mb-16"
+        >          <div className="mb-4 inline-block px-4 py-2 bg-white/10 rounded-lg border border-white/30">
             <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Meet The Visionary</p>
-          </div>           */}
-          <h2 className="text-[clamp(2.4rem,10vw,7rem)] font-bold text-white tracking-tight mb-4 md:mb-6">
+          </div>          <h2 className="text-[12vw] md:text-[8vw] font-bold leading-none tracking-tighter text-white mb-4 md:mb-6">
             OUR FOUNDER
           </h2>
           <p className="text-base sm:text-lg md:text-2xl text-white/60 font-light max-w-2xl">
@@ -97,26 +95,23 @@ export function Team() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
             </div>
             <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-gradient-to-br from-white/10 to-transparent">
-              <p className="text-sm sm:text-base md:text-xl text-white/80 leading-relaxed font-light">
+              <p className="text-sm sm:text-base md:text-lg text-white/80 leading-relaxed font-light">
                 <span className="block mb-4">
-                  I am a filmmaker whose vision goes beyond making videos look beautiful. For me, it is about
-                  helping people truly see and feel what the story holds, whether it is an ad, a music video, or a
-                  product film.
+                  I am a filmmaker whose vision goes beyond making videos look beautiful. For me, it is about 
+                  helping people truly see and feel what the story holds, whether it is an ad, a music video, or a 
+                  product film. 
                 </span>
                 <span className="block mb-4">
-                  My work is to make the viewer feel something through the visuals I create. I focus on capturing
-                  moments in the most natural and honest way, so they connect without effort and stay with you.
+                  My work is to make the viewer feel something through the visuals I create. I focus on capturing 
+                  moments in the most natural and honest way, so they connect without effort and stay with you. 
                 </span>
-                <span className="block mb-8">
-                  Cinema, for me, is not just fiction. It is a new beginning, every single day.
+                <span className="block mb-4">
+                  Cinema, for me, is not just fiction. It is a new beginning, every single day. 
                 </span>
-                <span className="block">
-                  I'm Nitin Goyal. And I'm just someone who believes that every story deserves to be felt.
-                </span>
+              <span className="block mb-4">
+                I'm Nitin Goyal. And I'm just someone who believes that every story deserves to be felt. 
+              </span>
               </p>
-              {/* <p className="mt-6 text-white/60 text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase">
-                - Nitin Goyal
-              </p> */}
             </div>
           </div>
         </motion.div>
