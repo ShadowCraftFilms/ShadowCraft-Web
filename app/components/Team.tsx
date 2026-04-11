@@ -66,9 +66,8 @@ export function Team() {
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1 }}
           className="mb-8 md:mb-10"
-        >          <div className="mb-4 inline-block px-4 py-2 bg-white/10 rounded-lg border border-white/30">
-            <p className="text-white text-xs tracking-[0.3em] uppercase font-semibold">Meet The Visionary</p>
-          </div>          <h2 className="text-[clamp(3.5rem,8vw,6rem)] font-bold leading-none tracking-tighter text-white mb-3 md:mb-4">
+        >          
+          <h2 className="text-[clamp(3.5rem,8vw,6rem)] font-bold leading-none tracking-tighter text-white mb-3 md:mb-4">
             OUR FOUNDER
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-white/60 font-light max-w-2xl">
