@@ -53,12 +53,12 @@ export function WhatWeDo() {
       </div>
 
       {/* Film Grain Mesh */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-0" 
-           style={{ backgroundImage: `url('https://grainy-gradients.vercel.app/noise.svg')` }} />
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-0"
+        style={{ backgroundImage: `url('https://grainy-gradients.vercel.app/noise.svg')` }} />
 
       <div className="w-full max-w-none mx-auto relative z-10 px-4 sm:px-8 md:px-12 lg:px-24">
         <div className="grid lg:grid-cols-[1fr_1.8fr] gap-12 lg:gap-24 items-start">
-          
+
           {/* Header Section */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -70,8 +70,8 @@ export function WhatWeDo() {
               <span className="w-12 h-px bg-white/20" />
               Our Expertise
             </p>
-            <h2 className="text-[clamp(2.5rem,8vw,5.5rem)] font-black tracking-tighter text-white leading-[0.9] mb-4">
-              WHAT<br />WE DO
+            <h2 className="text-[clamp(1.8rem,6vw,4rem)] font-black tracking-tighter text-white leading-[0.9] mb-4">
+              WHAT WE DO
             </h2>
             <div className="w-24 h-2 bg-white mt-10 md:mt-16 sm:block hidden" />
           </motion.div>
@@ -98,7 +98,7 @@ export function WhatWeDo() {
               </motion.div>
             ))}
           </div>
-          
+
         </div>
       </div>
     </section>
