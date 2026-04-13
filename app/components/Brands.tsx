@@ -20,6 +20,7 @@ import raymondLogo from '../images/brand-logos/raymond-logo.webp';
 import OGBeautyLogo from '../images/brand-logos/OGBeauty-logo.webp';
 import spriteLogo from '../images/brand-logos/sprite-logo.webp';
 import paradiseBiryaniLogo from '../images/brand-logos/paradisebiryani-logo.webp';
+import blackberrysLogo from '../images/brand-logos/blackberrys.webp';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -177,7 +178,7 @@ export function Brands() {
 
   const brands = [
     { name: 'SWISS BEAUTY', logo: '/logos/swiss-beauty.svg' },
-    { name: 'Blackberry', logo: '/logos/blackberry.svg' },
+    { name: 'Blackberrys', logo: blackberrysLogo },
     { name: 'Samsung', logo: '/logos/samsung.svg' },
     { name: 'Oppo', logo: '/logos/oppo.svg' },
     { name: 'Vivo', logo: '/logos/vivo.svg' },
