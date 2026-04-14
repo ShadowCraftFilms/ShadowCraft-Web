@@ -23,9 +23,9 @@ export function Hero() {
           muted
           playsInline
           preload="auto"
-          poster="https://res.cloudinary.com/dhlwv9p64/video/upload/v1775652661/showreel_updated_lnpxkv.jpg"
+          poster="https://res.cloudinary.com/dxpytbysw/video/upload/v1776170737/showreel_updated_lnpxkv_r2chyn.jpg"
         >
-          <source src="https://res.cloudinary.com/dhlwv9p64/video/upload/v1775652661/showreel_updated_lnpxkv.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dxpytbysw/video/upload/v1776170737/showreel_updated_lnpxkv_r2chyn.mp4" type="video/mp4" />
         </video>
       </div>
 
