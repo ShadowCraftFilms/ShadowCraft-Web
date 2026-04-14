@@ -3,9 +3,6 @@
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import { useState, useRef, Fragment } from 'react';
-import workfromhillsImage from '../images/web-shows/Workfromhills-Cover.webp';
-import ninetelevenImage from '../images/web-shows/911GauravArora-cover.webp';
-import boyshostelImage from '../images/web-shows/Boyshostel-cover.webp';
 
 export function Work() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -20,7 +17,7 @@ export function Work() {
         category: 'zee5 / Hasley India',
         description: 'Series of 6 Ep.',
         link: 'https://youtube.com/playlist?list=PLl_PbZnO2JTcFWNE5RqogLngPDUmF3ZTH&si=kuz7d4HausKuxZXB',
-        image: workfromhillsImage,
+        image: '/images/WebShows/Workfromhills-Cover.webp',
         isStatic: true,
         aspectRatio: 'aspect-video',
       },
@@ -37,7 +34,7 @@ export function Work() {
         category: 'Gaurav Arora',
         description: 'Series of 5 Ep.',
         link: 'https://youtube.com/playlist?list=PLLvDfpMhGw420ax8Z432vHtiI2fEW191O&si=SmY5_AjO5DCTuNFr',
-        image: ninetelevenImage,
+        image: '/images/WebShows/911GauravArora-cover.webp',
         isStatic: true,
         aspectRatio: 'aspect-video',
       },
@@ -46,7 +43,7 @@ export function Work() {
         category: 'Hasley india',
         description: 'Series of 6 Ep.',
         link: 'https://youtube.com/playlist?list=PLl_PbZnO2JTcFQS_Q8S7rkZpAbLInrzKd&si=munpAgwvQuYR9MpF',
-        image: boyshostelImage,
+        image: '/images/WebShows/Boyshostel-cover.webp',
         isStatic: true,
         aspectRatio: 'aspect-video',
       },
@@ -125,8 +122,8 @@ export function Work() {
       { title: 'harfunlife', category: 'Instagram', link: 'https://www.instagram.com/reel/DI8UnujTUXn/?igsh=NHJrNWs1eWEzMzdi', image: '/images/Ads/harfunlife_6.webp', aspectRatio: 'aspect-[9/16]' },
     ],
     'ADS': [
-      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDuITIbtTh_/?igsh=MTdvYnR4dWNuZHg3cg==', image: '/images/Ads/sundeepKishan_1.webp', aspectRatio: 'aspect-video' },
-      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDQ9exiTuWc/?igsh=MThyd3N4ZHgwcWNieQ==', image: '/images/Ads/sundeepKishan_2.webp', aspectRatio: 'aspect-video' },
+      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDuITIbtTh_/?igsh=MTdvYnR4dWNuZHg3cg', image: '/images/Ads/sundeepKishan_1.webp', aspectRatio: 'aspect-video' },
+      { title: 'Sundeep Kishan', category: 'Advertisement', link: 'https://www.instagram.com/reel/DDQ9exiTuWc/?igsh=MThyd3N4ZHgwcWNieQ', image: '/images/Ads/sundeepKishan_2.webp', aspectRatio: 'aspect-video' },
       { title: 'Kashish Mahajan', category: 'Instagram', link: 'https://www.instagram.com/reel/C6EGC7JJr2A', image: '/images/Ads/kashishMahajan_1.webp', aspectRatio: 'aspect-video' },
       { title: 'harfunlife', category: 'Instagram', link: 'https://www.instagram.com/reel/DKEcVYZThL2/?igsh=NnR0c2xkZDNydjY4', image: '/images/Ads/harfunlife_3.webp', aspectRatio: 'aspect-video' },
       { title: 'harfunlife', category: 'Instagram', link: 'https://www.instagram.com/reel/DKCr3dISbFA/?igsh=MTZ1cjNvcWNyZHRyag==', image: '/images/Ads/harfunlife_4.webp', aspectRatio: 'aspect-video' },
