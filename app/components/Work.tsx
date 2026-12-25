@@ -126,6 +126,8 @@ export function Work() {
       { title: 'harfunlife', category: 'harfunlife', link: 'https://www.instagram.com/reel/DI1L8kZzvLV/?igsh=NWFxdGhtNmU0MXNm', image: '/images/Verticals/harfunlife_2.webp', aspectRatio: 'aspect-[9/16]' },
       { title: 'harfunlife', category: 'harfunlife', link: 'https://www.instagram.com/reel/DI8UnujTUXn/?igsh=NHJrNWs1eWEzMzdi', image: '/images/Ads/harfunlife_6.webp', aspectRatio: 'aspect-[9/16]' },
       { title: 'Samsung', category: 'Fukra Insaan', link: 'https://www.instagram.com/reel/Db0W482vsVS/?avpt=MWFycmViYWY2bmZseA==', image: '/images/Verticals/fukra-insaan.webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Samsung', category: 'Fukra Insaan', link: 'https://www.instagram.com/reel/DcGN31Ftyv8/?dmpr=a3J5MGJlZzEwZDFs', image: '/images/Verticals/fukra-insaan-1 (1).webp', aspectRatio: 'aspect-[9/16]' },
+      { title: 'Ghar Soaps', category: 'Mridul Tiwari', link: 'https://www.instagram.com/reel/Dc0yg0izqew/?fqnt=bncwaWt6cDZwenR0', image: '/images/Verticals/mridul_tiwari.webp', aspectRatio: 'aspect-[9/16]' },
     ],
     'ADS': [
       { title: 'Sundeep Kishan', category: 'Paradise Biryani', link: 'https://www.instagram.com/reel/DDuITIbtTh_/?igsh=MTdvYnR4dWNuZHg3cg', image: '/images/Ads/sundeepKishan-1.webp', aspectRatio: 'aspect-video' },
